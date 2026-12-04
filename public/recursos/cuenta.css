@@ -1,0 +1,49 @@
+/* Menu desplegable de la cuenta (barra superior). Usa la paleta del sitio. */
+.cuenta{position:relative;display:inline-block;color:#fff}
+
+.cuenta .cuenta-boton{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:600;line-height:1;color:#fff;background:transparent;border:2px solid #fff;border-radius:10px;padding:8px 14px 8px 8px;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.cuenta .cuenta-boton:hover,.cuenta.abierto .cuenta-boton{background:#fff;color:var(--azul,#0077B6)}
+.cuenta .cuenta-boton:active{transform:scale(.97)}
+.cuenta .cuenta-boton:focus-visible{outline:3px solid var(--amarillo,#FCA311);outline-offset:3px}
+
+.cuenta .cuenta-avatar{width:34px;height:34px;border-radius:50%;background:var(--amarillo,#FCA311);color:var(--texto,#0B2536);display:grid;place-items:center;font-weight:700;font-size:1.05rem;transition:transform .3s}
+.cuenta .cuenta-boton:hover .cuenta-avatar{transform:rotate(-8deg) scale(1.08)}
+.cuenta .cuenta-flecha{width:14px;height:14px;transition:transform .3s}
+.cuenta.abierto .cuenta-flecha{transform:rotate(180deg)}
+
+/* Panel desplegable: aparece deslizando y los elementos entran escalonados */
+.cuenta .cuenta-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:250px;background:#fff;color:var(--texto,#0B2536);border-radius:14px;box-shadow:0 18px 40px rgba(11,37,54,.28);z-index:60;
+  opacity:0;visibility:hidden;transform:translateY(-10px) scale(.97);transform-origin:top right;
+  transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+.cuenta.abierto .cuenta-menu{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease,visibility 0s}
+.cuenta .cuenta-menu::before{content:'';position:absolute;top:-7px;right:26px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px 0 0 0}
+
+.cuenta .cuenta-cabecera{position:relative;padding:14px 18px;border-bottom:1px solid #E3E8EE;display:flex;flex-direction:column;gap:2px;border-radius:14px 14px 0 0;background:#fff}
+.cuenta .cuenta-cabecera strong{font-weight:700;color:var(--texto,#0B2536);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cuenta .cuenta-cabecera small{font-size:.85rem;color:var(--texto-suave,#4A5568);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Elementos del menu (se fuerzan estilos para que no les afecten los de los enlaces del menu principal) */
+.cuenta .cuenta-menu a,
+.cuenta .cuenta-menu .cuenta-salir{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 18px;margin:0;font:inherit;font-weight:600;font-size:1rem;line-height:1.2;text-align:left;text-decoration:none;color:var(--texto,#0B2536);background:transparent;border:0;border-radius:0;box-shadow:none;opacity:1;cursor:pointer;
+  transition:background .2s,color .2s,padding-left .2s}
+.cuenta .cuenta-menu a::before,.cuenta .cuenta-menu a::after,
+.cuenta .cuenta-menu .cuenta-salir::before,.cuenta .cuenta-menu .cuenta-salir::after{content:none}
+.cuenta .cuenta-menu a:hover,.cuenta .cuenta-menu a:focus-visible{background:var(--fondo-claro,#EEF1F5);color:var(--azul,#0077B6);text-decoration:none;padding-left:24px;outline:none}
+.cuenta .cuenta-menu .cuenta-salir{color:#B3261E;border-top:1px solid #E3E8EE;border-radius:0 0 14px 14px}
+.cuenta .cuenta-menu .cuenta-salir:hover,.cuenta .cuenta-menu .cuenta-salir:focus-visible{background:#FDECEA;color:#B3261E;padding-left:24px;outline:none}
+.cuenta .cuenta-menu svg{width:18px;height:18px;flex-shrink:0}
+.cuenta .cuenta-menu form{margin:0}
+
+.cuenta .cuenta-menu>*{opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease}
+.cuenta.abierto .cuenta-menu>*{opacity:1;transform:none}
+.cuenta.abierto .cuenta-menu>:nth-child(2){transition-delay:.05s}
+.cuenta.abierto .cuenta-menu>:nth-child(3){transition-delay:.1s}
+.cuenta.abierto .cuenta-menu>:nth-child(4){transition-delay:.15s}
+
+@media (max-width:640px){
+  .cuenta .cuenta-nombre{display:none}
+  .cuenta .cuenta-boton{padding:6px 10px 6px 6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cuenta *,.cuenta *::before{transition:none!important;animation:none!important}
+}

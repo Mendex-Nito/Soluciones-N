@@ -954,12 +954,3 @@ opacity:.42;
 }
 }
 
-
-.cuenta { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 600; }
-.cuenta form { margin: 0; }
-.cuenta-salir {
-  font: inherit; font-weight: 600; cursor: pointer;
-  background: transparent; color: #fff;
-  border: 2px solid #fff; border-radius: 8px; padding: 10px 18px;
-}
-.cuenta-salir:hover { background: #fff; color: var(--azul); }

@@ -1,0 +1,42 @@
+/* Perfil: reutiliza el diseño de acceso.css y suma algunas animaciones propias */
+@keyframes per-entrar{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes per-pop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes per-flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes per-anillo{0%{box-shadow:0 0 0 0 rgba(252,163,17,.55)}100%{box-shadow:0 0 0 22px rgba(252,163,17,0)}}
+@keyframes per-alerta{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes per-latido{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+/* Avatar con la inicial del usuario: aparece con "pop", flota y emite un anillo */
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--amarillo);color:var(--texto);display:grid;place-items:center;margin-bottom:22px;
+  font:700 2.8rem 'Barlow Condensed',sans-serif;
+  animation:per-pop .7s cubic-bezier(.2,.9,.3,1.2) both,per-flotar 4s ease-in-out .8s infinite,per-anillo 2.4s ease-out 1s infinite}
+
+/* Al cambiar de pestaña, el panel y sus campos entran escalonados */
+.perfil [role=tabpanel]:not([hidden]){animation:per-entrar .45s ease both}
+.perfil [role=tabpanel]:not([hidden]) .campo{animation:per-entrar .5s ease both}
+.perfil [role=tabpanel]:not([hidden]) .campo:nth-child(1){animation-delay:.06s}
+.perfil [role=tabpanel]:not([hidden]) .campo:nth-child(2){animation-delay:.12s}
+.perfil [role=tabpanel]:not([hidden]) .campo:nth-child(3){animation-delay:.18s}
+
+/* Avisos */
+.alerta-ok,.alerta-error{padding:12px 16px;border-radius:10px;margin:0 0 16px;font-weight:600;animation:per-alerta .4s ease both;transition:opacity .5s,transform .5s}
+.alerta-ok{background:#E6F4EA;color:#1E6B34;border:1px solid #BFE0C8}
+.alerta-ok::before{content:'✓';display:inline-block;margin-right:8px;font-weight:700;animation:per-latido .8s ease .3s 2}
+.alerta-ok.se-va{opacity:0;transform:translateY(-8px)}
+.alerta-error{background:#FDECEA;color:#B3261E;border:1px solid #F5C2C0}
+.error-campo{display:block;color:#B3261E;font-size:.85rem;margin-top:4px;animation:per-alerta .3s ease both}
+
+/* Zona de peligro (eliminar cuenta) */
+.peligro{margin-top:26px;border:1px solid #F5C2C0;border-radius:12px;background:#FFF8F7;overflow:hidden}
+.peligro summary{cursor:pointer;padding:14px 18px;font-weight:600;color:#B3261E;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.peligro summary::-webkit-details-marker{display:none}
+.peligro summary::after{content:'+';font-size:1.5rem;line-height:1;transition:transform .3s}
+.peligro[open] summary::after{transform:rotate(45deg)}
+.peligro-cuerpo{padding:0 18px 18px;animation:per-entrar .35s ease both}
+.peligro-cuerpo p{color:var(--texto-suave);margin:0 0 14px}
+.boton.boton-peligro{background:#B3261E;color:#fff}
+.boton.boton-peligro:hover{background:#8F1D17}
+
+@media (prefers-reduced-motion:reduce){
+  .avatar,.perfil [role=tabpanel]:not([hidden]),.perfil [role=tabpanel]:not([hidden]) .campo,.alerta-ok,.alerta-error,.error-campo,.peligro-cuerpo{animation:none}
+}

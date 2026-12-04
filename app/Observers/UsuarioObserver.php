@@ -26,4 +26,15 @@ class UsuarioObserver
             ]);
         }
     }
+
+    public function deleted(Usuario $usuario): void
+    {
+        AuditoriaUsuario::create([
+            'id_u' => $usuario->id_u,
+            'campo' => 'cuenta',
+            'valor_anterior' => $usuario->correo,
+            'valor_nuevo' => 'eliminada',
+            'usuario_bd' => Auth::user()?->correo ?? 'sistema',
+        ]);
+    }
 }

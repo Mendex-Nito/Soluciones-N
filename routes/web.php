@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\ServicioController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PerfilController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,4 +16,22 @@ Route::middleware('guest')->group(function () {
     Route::post('/registro', [AuthController::class, 'registrar'])->middleware('throttle:10,1')->name('registro');
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+// Solo usuarios con sesion iniciada
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // CRUD del usuario: Create = /registro, Read/Update/Delete = perfil
+    Route::get('/perfil', [PerfilController::class, 'mostrar'])->name('perfil');
+    Route::put('/perfil', [PerfilController::class, 'actualizar'])->name('perfil.actualizar');
+    Route::put('/perfil/password', [PerfilController::class, 'cambiarPassword'])->middleware('throttle:6,1')->name('perfil.password');
+    Route::delete('/perfil', [PerfilController::class, 'eliminar'])->middleware('throttle:6,1')->name('perfil.eliminar');
+});
+
+// Panel de administracion: solo usuarios con rol "administrador"
+Route::middleware(['auth', 'rol:administrador'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', fn () => redirect()->route('admin.servicios.index'))->name('panel');
+
+    Route::resource('servicios', ServicioController::class)
+        ->except('show')
+        ->parameters(['servicios' => 'servicio']);
+});

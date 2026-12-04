@@ -9,8 +9,15 @@
 <script src="{{ asset('recursos/js/carrusel.js') }}" defer></script>
 <script src="{{ asset('recursos/js/animaciones.js') }}" defer></script>
 <script src="{{ asset('recursos/js/principal.js') }}" defer></script>
+<!-- desplegable de usuario -->
+ <script src="{{ asset('recursos/js/cuenta.js') }}" defer></script>
 @endpush
 
+@push('estilos')
+<link rel="stylesheet" href="{{ asset('recursos/cuenta.css') }}">
+@endpush
+<!-- fin desplegable de usuario -->
+ 
 @section('contenido')
 <header class="barra">
   <a class="logotipo" href="#arriba"><span class="logo-caja">LOGO</span><span data-empresa></span></a>
@@ -19,17 +26,14 @@
     <a href="#proyectos">Proyectos realizados</a>
     <a href="#contacto">Contacto</a>
     <a href="#nosotros">Acerca de nosotros</a> 
-    @auth
-      <div class="cuenta"> <!-- link del boton inicio de secion "ingresar" -->
-        <span class="cuenta-nombre">Hola, {{ Str::before(Auth::user()->nombre, ' ') }}</span>
-        <form method="POST" action="{{ route('logout') }}">
-          @csrf
-          <button type="submit" class="cuenta-salir">Salir</button>
-        </form>
-      </div>
+
+    <!--  boton inicio de secion "ingresar" -->
+      @auth
+        @include('partials.menu-cuenta')
       @else
-      <a class="ingresar" href="{{ route('acceso') }}">Ingresar</a>
+        <a class="ingresar" href="{{ route('acceso') }}">Ingresar</a>
       @endauth
+    <!-- fin  boton inicio de secion "ingresar" -->
   </nav>
 </header>
 
