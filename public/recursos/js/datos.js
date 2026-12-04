@@ -7,10 +7,10 @@
  */
 const DATOS = {
   empresa: {
-    nombre: '[Nombre constructora]',
+    nombre: 'Soluciones N',
     // Link de WhatsApp de TODOS los botones "cotizar".
     // Formato: https://wa.me/ + código de país + número (sin "+" ni espacios).
-    whatsapp: 'https://wa.me/57XXXXXXXXXX?text=Hola%2C%20quiero%20cotizar%20un%20proyecto',
+    whatsapp: '',
   },
 
   // Carrusel "Nuestros servicios" (también alimenta la cinta amarilla)

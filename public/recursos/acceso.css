@@ -17,6 +17,16 @@ body.acceso {
   border-right:8px solid var(--amarillo);
 }
 
+/* estilo de manejo de errores */
+
+.alerta-error{color:#b3261e;background:#fdecea;border:1px solid #f5c2c0;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:.9rem}
+.error-campo{display:block;color:#b3261e;font-size:.82rem;margin-top:4px}
+
+/* fin de estilo de manejo de errores*/
+
+
+
+
 .lado .logotipo {
   width:max-content;
 }

@@ -18,8 +18,18 @@
     <a class="boton" data-whatsapp href="#" target="_blank" rel="noopener">Solicita tu asesoría</a>
     <a href="#proyectos">Proyectos realizados</a>
     <a href="#contacto">Contacto</a>
-    <a href="#nosotros">Acerca de nosotros</a>
-    <a class="ingresar" href="{{ route('acceso') }}">Ingresar</a>
+    <a href="#nosotros">Acerca de nosotros</a> 
+    @auth
+      <div class="cuenta"> <!-- link del boton inicio de secion "ingresar" -->
+        <span class="cuenta-nombre">Hola, {{ Str::before(Auth::user()->nombre, ' ') }}</span>
+        <form method="POST" action="{{ route('logout') }}">
+          @csrf
+          <button type="submit" class="cuenta-salir">Salir</button>
+        </form>
+      </div>
+      @else
+      <a class="ingresar" href="{{ route('acceso') }}">Ingresar</a>
+      @endauth
   </nav>
 </header>
 

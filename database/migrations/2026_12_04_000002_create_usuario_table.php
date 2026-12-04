@@ -6,25 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-       Schema::create('usuario', function (Blueprint $table) {
-            $table->integer('id_u')->autoIncrement();
-            $table->string('nombre', 50)->nullable();
-            $table->string('correo', 100)->nullable();
-            $table->string('contraseña', 25)->nullable();
+        Schema::create('usuario', function (Blueprint $table) {
+            $table->increments('id_u');
+            $table->string('nombre', 50);
+            $table->string('correo', 100)->unique();
+            $table->string('password');
             $table->string('telefono', 15)->nullable();
             $table->date('fecha_registro')->nullable();
-            $table->boolean('estado')->nullable();
+            $table->boolean('estado')->default(true);
+            $table->rememberToken();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('usuario');

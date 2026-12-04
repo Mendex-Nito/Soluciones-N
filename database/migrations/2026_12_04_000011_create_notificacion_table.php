@@ -6,24 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('notificacion', function (Blueprint $table) {
-            $table->integer('id_notificacion')->autoIncrement();
-            $table->string('titulo', 100)->nullable();
-            $table->string('mensaje', 255)->nullable();
-            $table->dateTime('fecha')->nullable();
-            $table->boolean('leida')->nullable();
+            $table->increments('id_notificacion');
+            $table->string('titulo', 100);
+            $table->text('mensaje')->nullable();
+            $table->dateTime('fecha')->useCurrent();
             $table->string('tipo_envio', 50)->nullable();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('notificacion');

@@ -6,23 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('postulacion', function (Blueprint $table) {
-            $table->integer('id_postulacion')->autoIncrement();
+            $table->increments('id_postulacion');
             $table->date('fecha_envio')->nullable();
-            $table->string('estado', 25)->nullable();
-            $table->string('cargo_aplicado', 100)->nullable();
-            $table->string('observaciones', 255)->nullable();
+            $table->string('estado', 25)->default('enviada');
+            $table->string('cargo_aplicado', 100);
+            $table->text('observaciones')->nullable();
+            $table->unsignedInteger('id_u');
+            $table->foreign('id_u')->references('id_u')->on('usuario')->cascadeOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('postulacion');

@@ -13,6 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         //
+
+        $middleware->alias(['rol' => \App\Http\Middleware\VerificarRol::class]);
+        $middleware->redirectGuestsTo(fn () => route('acceso'));
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

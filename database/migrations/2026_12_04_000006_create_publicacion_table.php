@@ -6,24 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('publicacion', function (Blueprint $table) {
-            $table->integer('id_publicacion')->autoIncrement();
-            $table->string('titulo', 100)->nullable();
-            $table->string('descripcion', 255)->nullable();
+            $table->increments('id_publicacion');
+            $table->string('titulo', 100);
+            $table->text('descripcion')->nullable();
             $table->date('fecha_publicacion')->nullable();
             $table->string('categoria', 100)->nullable();
-            $table->string('estado', 25)->nullable();
+            $table->string('estado', 25)->default('publicada');
+            $table->unsignedInteger('id_u');
+            $table->foreign('id_u')->references('id_u')->on('usuario')->cascadeOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('publicacion');

@@ -1,7 +1,9 @@
 /**
- * acceso.js — Comportamiento de la página de acceso (acceso.html)
+ * acceso.js — Comportamiento de la página de acceso (acceso.blade.php)
  * Pestañas Iniciar sesión / Registrarse, ver contraseña, medidor de fuerza,
- * aviso de contraseñas distintas y botón con giro. Solo diseño: no envía datos.
+ * aviso de contraseñas distintas y botón con giro.
+ * Los formularios SÍ se envían a Laravel: aquí solo se frena el envío
+ * cuando las contraseñas del registro no coinciden.
  */
 (() => {
   'use strict';
@@ -21,11 +23,21 @@
     history.replaceState(null, '', '#' + id);
   };
   botonesPestana.forEach((boton) => boton.addEventListener('click', () => mostrar(boton.dataset.panel)));
-  document.querySelectorAll('[data-ir]').forEach((enlace) => enlace.addEventListener('click', (e) => {
-    e.preventDefault();
-    mostrar(enlace.dataset.ir);
-  }));
-  mostrar(location.hash === '#registro' ? 'registro' : 'iniciar');
+
+  document.querySelectorAll('[data-ir]').forEach((enlace) => {
+    enlace.addEventListener('click', (e) => {
+      e.preventDefault();
+      const destino = enlace.dataset.ir;
+      if (destino === 'registro' || destino === 'iniciar') mostrar(destino);
+    });
+  });
+
+  // Pestaña inicial: manda el # de la URL; si no hay, la que dejó abierta Laravel
+  // (si el registro falló, Blade deja "registro" en data-activa).
+  const inicial = ['registro', 'iniciar'].includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : (pestanas.dataset.activa || 'iniciar');
+  mostrar(inicial);
 
   // Ver / ocultar contraseña
   document.querySelectorAll('.ojo').forEach((boton) => boton.addEventListener('click', () => {
@@ -36,7 +48,7 @@
     boton.textContent = visible ? 'Ocultar' : 'Ver';
   }));
 
-  // Medidor de fuerza de la contraseña (solo visual)
+  // Medidor de fuerza de la contraseña (solo visual; la regla real la valida Laravel)
   const clave = document.getElementById('reg-clave');
   const confirmacion = document.getElementById('reg-clave2');
   const medidor = document.getElementById('fuerza');
@@ -51,6 +63,7 @@
     if (valor && !nivel) nivel = 1;
     medidor.dataset.n = String(nivel);
     texto.textContent = mensajes[nivel];
+    confirmacion.setCustomValidity('');
   });
 
   // Si las contraseñas no coinciden, el campo "se sacude" y se avisa
@@ -58,24 +71,26 @@
   confirmacion.addEventListener('input', () => confirmacion.setCustomValidity(''));
   campoConfirmacion.addEventListener('animationend', () => campoConfirmacion.classList.remove('sacudir'));
 
-  // Solo diseño: al enviar, el botón muestra un giro y luego aparece un aviso
+  // Al enviar: solo se detiene si las contraseñas no coinciden.
+  // Si todo está bien, el formulario viaja a Laravel y el botón muestra el giro.
   document.querySelectorAll('form').forEach((formulario) => formulario.addEventListener('submit', (e) => {
-    e.preventDefault();
     if (formulario.contains(confirmacion) && clave.value !== confirmacion.value) {
+      e.preventDefault();
       confirmacion.setCustomValidity('Las contraseñas no coinciden');
       confirmacion.reportValidity();
       campoConfirmacion.classList.add('sacudir');
       return;
     }
     const boton = formulario.querySelector('button[type=submit]');
-    const nota = formulario.querySelector('.nota');
-    nota.hidden = true;
     boton.classList.add('cargando');
-    boton.disabled = true;
-    setTimeout(() => {
+    boton.disabled = true; // evita enviar dos veces
+  }));
+
+  // Si el usuario vuelve con "Atrás", el botón no debe quedar bloqueado
+  window.addEventListener('pageshow', () => {
+    document.querySelectorAll('button[type=submit]').forEach((boton) => {
       boton.classList.remove('cargando');
       boton.disabled = false;
-      nota.hidden = false;
-    }, 1400);
-  }));
+    });
+  });
 })();

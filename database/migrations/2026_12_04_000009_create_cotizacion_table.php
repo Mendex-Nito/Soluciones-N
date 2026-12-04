@@ -6,23 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('cotizacion', function (Blueprint $table) {
-            $table->integer('id_cotizacion')->autoIncrement();
+            $table->increments('id_cotizacion');
             $table->date('fecha')->nullable();
-            $table->decimal('total_estimado', 10, 2)->nullable();
-            $table->string('estado', 25)->nullable();
-            $table->boolean('correo_enviado')->nullable();
+            $table->decimal('total_estimado', 14, 2)->default(0);
+            $table->string('estado', 25)->default('pendiente');
+            $table->boolean('correo_enviado')->default(false);
+            $table->unsignedInteger('id_u');
+            $table->foreign('id_u')->references('id_u')->on('usuario')->cascadeOnDelete();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('cotizacion');
