@@ -5,10 +5,13 @@ namespace App\Models;
 use App\Observers\UsuarioObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 
 #[ObservedBy([UsuarioObserver::class])]
 class Usuario extends Authenticatable
 {
+    use HasApiTokens; // permite crear y revocar tokens de la API: $usuario->createToken(...)
+
     protected $table = 'usuario';
     protected $primaryKey = 'id_u';
     public $timestamps = false;

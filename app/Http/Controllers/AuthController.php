@@ -36,7 +36,10 @@ class AuthController extends Controller
         // Nuevo ID de sesion al autenticar: evita fijacion de sesion.
         $request->session()->regenerate();
 
-        return redirect()->intended(route('inicio'));
+        // El administrador entra directo a su panel; los demas al inicio.
+        $destino = Auth::user()->tieneRol('administrador') ? route('admin.panel') : route('inicio');
+
+        return redirect()->intended($destino);
     }
 
     public function registrar(RegistroRequest $request): RedirectResponse
