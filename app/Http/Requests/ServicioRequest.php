@@ -17,6 +17,10 @@ class ServicioRequest extends FormRequest
         // Al editar, el propio servicio no cuenta como "nombre repetido".
         $actual = $this->route('servicio');
 
+        // En el panel web la foto es OBLIGATORIA al crear; al editar es opcional (se conserva la actual).
+        // En la API es opcional.
+        $fotoObligatoria = ! $this->is('api/*') && ! $actual;
+
         return [
             'nombre' => [
                 'required', 'string', 'max:100',
@@ -25,6 +29,10 @@ class ServicioRequest extends FormRequest
             'descripcion' => ['nullable', 'string', 'max:2000'],
             'precio_base' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
             'estado' => ['required', Rule::in(['activo', 'inactivo'])],
+            'imagen' => [
+                $fotoObligatoria ? 'required' : 'nullable',
+                'image', 'mimes:jpg,jpeg,png,webp', 'max:2048',
+            ],
         ];
     }
 
@@ -41,6 +49,11 @@ class ServicioRequest extends FormRequest
             'precio_base.max' => 'El precio es demasiado alto.',
             'estado.required' => 'Elige un estado.',
             'estado.in' => 'El estado debe ser activo o inactivo.',
+            'imagen.required' => 'Sube una foto del servicio.',
+            'imagen.image' => 'El archivo debe ser una imagen.',
+            'imagen.mimes' => 'La foto debe ser JPG, PNG o WebP.',
+            'imagen.max' => 'La foto no puede pesar más de 2 MB.',
+            'imagen.uploaded' => 'No se pudo subir la foto. Revisa que no pese más de 2 MB.',
         ];
     }
 }

@@ -77,3 +77,10 @@ a.page-link:hover{background:var(--fondo-claro)}
   .dos-col{grid-template-columns:1fr}
   .adm-barra{padding:10px 16px}
 }
+
+/* Fotos de servicios */
+.foto-actual{display:block;max-width:260px;max-height:170px;border-radius:10px;border:1px solid var(--borde);margin:0 0 10px;object-fit:cover}
+.ayuda{display:block;color:var(--texto-suave);font-size:.85rem;margin-top:4px}
+.celda-servicio{display:flex;align-items:center;gap:12px}
+.miniatura{width:64px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--borde);flex-shrink:0}
+input[type=file]{padding:8px}

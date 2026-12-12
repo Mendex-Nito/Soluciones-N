@@ -1,4 +1,4 @@
-﻿@extends('layouts.base')
+@extends('layouts.base')
 
 @section('titulo', '[Nombre constructora] | Construimos con solidez')
 @section('atributos_body', 'id="arriba"')
@@ -15,6 +15,7 @@
 
 @push('estilos')
 <link rel="stylesheet" href="{{ asset('recursos/cuenta.css') }}">
+<link rel="stylesheet" href="{{ asset('recursos/servicios.css') }}">
 @endpush
 <!-- fin desplegable de usuario -->
  
@@ -66,6 +67,8 @@
   <section id="servicios" class="seccion alterna flujo" data-carrusel="servicios">
     <div class="contenedor"><div class="franja"></div><h2>Nuestros servicios</h2></div>
     <div class="zona"></div>
+    {{-- Servicios activos creados por el administrador: los lee principal.js --}}
+    <script id="datos-servicios" type="application/json">@json($servicios)</script>
   </section>
 
   <section id="proyectos" class="seccion anillo oscura" data-carrusel="proyectos">

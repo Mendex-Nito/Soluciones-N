@@ -1,7 +1,7 @@
 /**
  * datos.js — TODO EL CONTENIDO EDITABLE DEL SITIO
  * ------------------------------------------------------------------
- * Cambia aquí los textos, servicios, proyectos y datos de contacto.
+ * Cambia aquí los textos, proyectos y datos de contacto (los servicios vienen de la base de datos).
  * No hace falta tocar el HTML ni el resto del JavaScript: las tarjetas
  * de los carruseles, la cinta y el pie de página se generan desde aquí.
  */
@@ -13,14 +13,9 @@ const DATOS = {
     whatsapp: '',
   },
 
-  // Carrusel "Nuestros servicios" (también alimenta la cinta amarilla)
-  servicios: [
-    { titulo: 'Construcción residencial', descripcion: 'Casas y edificios de vivienda levantados con equipo propio, control de calidad y cumplimiento de plazos, desde los planos hasta la entrega.' },
-    { titulo: 'Obra comercial e industrial', descripcion: 'Locales, bodegas y oficinas construidos para operar desde el primer día, con estructuras seguras y acabados resistentes.' },
-    { titulo: 'Remodelaciones', descripcion: 'Renovamos y ampliamos espacios existentes con la menor interrupción posible y materiales de buena calidad.' },
-    { titulo: 'Diseño arquitectónico', descripcion: 'Planos y diseños a la medida de tu terreno, tu presupuesto y tu estilo, listos para construir.' },
-    { titulo: 'Interventoría y acabados', descripcion: 'Supervisamos la obra y cuidamos cada detalle final para que el resultado coincida con lo acordado.' },
-  ],
+  // Carrusel "Nuestros servicios" y cinta amarilla:
+  // ya NO se escriben aquí. Los crea el administrador desde el panel (/admin/servicios),
+  // se guardan en la base de datos y Laravel los entrega a la página (ver principal.js).
 
   // Carrusel "Proyectos realizados"
   proyectos: [1, 2, 3, 4, 5].map((n) => ({

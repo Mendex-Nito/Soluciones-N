@@ -13,6 +13,8 @@ return new class extends Migration
             $table->string('nombre', 100);
             $table->text('descripcion')->nullable();
             $table->decimal('precio_base', 14, 2)->default(0);
+            // Ruta de la foto dentro de storage/app/public (ej. servicios/abc123.jpg)
+            $table->string('imagen')->nullable();
             $table->string('estado', 25)->default('activo');
         });
     }

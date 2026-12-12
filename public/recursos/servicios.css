@@ -1,0 +1,7 @@
+/* Servicios que vienen de la base de datos */
+
+/* La foto llena el mismo recuadro que antes mostraba "[FOTO]" */
+.marcador.foto{background-size:cover;background-position:center;background-repeat:no-repeat;font-size:0;color:transparent}
+
+/* Mensaje cuando el carrusel no tiene elementos */
+.sin-elementos{max-width:640px;margin:0 auto;padding:48px 20px 72px;text-align:center;font:600 1.15rem Barlow,system-ui,sans-serif;color:var(--texto-suave,#4A5568)}

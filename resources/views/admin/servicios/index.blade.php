@@ -31,10 +31,17 @@
       @forelse ($servicios as $servicio)
         <tr>
           <td>
-            <strong>{{ $servicio->nombre }}</strong>
-            @if ($servicio->descripcion)
-              <small>{{ Str::limit($servicio->descripcion, 90) }}</small>
-            @endif
+            <div class="celda-servicio">
+              @if ($servicio->imagen_url)
+                <img class="miniatura" src="{{ $servicio->imagen_url }}" alt="">
+              @endif
+              <div>
+                <strong>{{ $servicio->nombre }}</strong>
+                @if ($servicio->descripcion)
+                  <small>{{ Str::limit($servicio->descripcion, 90) }}</small>
+                @endif
+              </div>
+            </div>
           </td>
           <td>${{ number_format($servicio->precio_base, 0, ',', '.') }}</td>
           <td><span class="insignia insignia-{{ $servicio->estado }}">{{ ucfirst($servicio->estado) }}</span></td>

@@ -6,7 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Define EXACTAMENTE qué campos de un servicio salen en el JSON.
+ * Define EXACTAMENTE que campos de un servicio salen en el JSON
+ * (lo usan la API y tambien la pagina de inicio).
  */
 class ServicioResource extends JsonResource
 {
@@ -17,6 +18,7 @@ class ServicioResource extends JsonResource
             'nombre' => $this->nombre,
             'descripcion' => $this->descripcion,
             'precio_base' => (float) $this->precio_base,
+            'imagen' => $this->imagen_url,
             'estado' => $this->estado,
         ];
     }

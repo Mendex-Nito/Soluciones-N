@@ -1,7 +1,8 @@
 @php $editando = $servicio->exists; @endphp
 
 <form class="formulario" method="POST"
-      action="{{ $editando ? route('admin.servicios.update', $servicio) : route('admin.servicios.store') }}">
+      action="{{ $editando ? route('admin.servicios.update', $servicio) : route('admin.servicios.store') }}"
+      enctype="multipart/form-data">
   @csrf
   @if ($editando)
     @method('PUT')
@@ -17,6 +18,17 @@
     <label for="descripcion">Descripción</label>
     <textarea id="descripcion" name="descripcion" rows="5" maxlength="2000">{{ old('descripcion', $servicio->descripcion) }}</textarea>
     @error('descripcion')<small class="error-campo">{{ $message }}</small>@enderror
+  </div>
+
+  <div class="campo">
+    <label for="imagen">Foto del servicio</label>
+    @if ($editando && $servicio->imagen_url)
+      <img class="foto-actual" src="{{ $servicio->imagen_url }}" alt="Foto actual del servicio">
+    @endif
+    <img id="vista-previa" class="foto-actual" alt="Vista previa de la foto nueva" hidden>
+    <input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp" @unless ($editando) required @endunless>
+    <small class="ayuda">JPG, PNG o WebP, máximo 2 MB.@if ($editando) Déjalo vacío para conservar la foto actual.@endif</small>
+    @error('imagen')<small class="error-campo">{{ $message }}</small>@enderror
   </div>
 
   <div class="dos-col">
@@ -42,3 +54,14 @@
     <a class="btn btn-contorno-azul" href="{{ route('admin.servicios.index') }}">Cancelar</a>
   </div>
 </form>
+
+<script>
+  // Vista previa de la foto elegida antes de guardar
+  document.getElementById('imagen').addEventListener('change', (e) => {
+    const archivo = e.target.files[0];
+    const vista = document.getElementById('vista-previa');
+    if (!archivo) { vista.hidden = true; return; }
+    vista.src = URL.createObjectURL(archivo);
+    vista.hidden = false;
+  });
+</script>

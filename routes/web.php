@@ -2,12 +2,11 @@
 
 use App\Http\Controllers\Admin\ServicioController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InicioController;
 use App\Http\Controllers\PerfilController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('inicio');
-})->name('inicio');
+Route::get('/', [InicioController::class, 'mostrar'])->name('inicio');
 
 // Solo visitantes (si ya iniciaste sesion te manda al inicio)
 Route::middleware('guest')->group(function () {

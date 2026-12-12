@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Storage;
 
 class ServicioApiController extends Controller
 {
@@ -41,18 +42,36 @@ class ServicioApiController extends Controller
         return new ServicioResource($servicio);
     }
 
-    // POST /api/servicios  (solo administrador)
+    // POST /api/servicios  (solo administrador). Foto opcional: campo "imagen" en multipart/form-data
     public function store(ServicioRequest $request): JsonResponse
     {
-        $servicio = Servicio::create($request->validated());
+        $datos = $request->safe()->except('imagen');
+
+        if ($request->hasFile('imagen')) {
+            $datos['imagen'] = Servicio::subirImagen($request->file('imagen'));
+        }
+
+        $servicio = Servicio::create($datos);
 
         return (new ServicioResource($servicio))->response()->setStatusCode(201); // 201 Created
     }
 
     // PUT /api/servicios/{servicio}  (solo administrador)
+    // Para cambiar la foto por multipart, enviar POST con el campo _method=PUT (PHP no lee multipart en PUT).
     public function update(ServicioRequest $request, Servicio $servicio): ServicioResource
     {
-        $servicio->update($request->validated());
+        $datos = $request->safe()->except('imagen');
+        $fotoAnterior = $servicio->imagen;
+
+        if ($request->hasFile('imagen')) {
+            $datos['imagen'] = Servicio::subirImagen($request->file('imagen'));
+        }
+
+        $servicio->update($datos);
+
+        if (isset($datos['imagen']) && $fotoAnterior) {
+            Storage::disk('public')->delete($fotoAnterior);
+        }
 
         return new ServicioResource($servicio);
     }
@@ -67,6 +86,7 @@ class ServicioApiController extends Controller
         }
 
         $servicio->delete();
+        $servicio->eliminarImagen();
 
         return response()->noContent(); // 204 sin cuerpo
     }
