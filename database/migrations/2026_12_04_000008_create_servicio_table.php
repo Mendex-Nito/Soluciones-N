@@ -12,15 +12,29 @@ return new class extends Migration
             $table->increments('id_servicio');
             $table->string('nombre', 100);
             $table->text('descripcion')->nullable();
-            $table->decimal('precio_base', 14, 2)->default(0);
+            // Valor del servicio por metro cuadrado (COP)
+            $table->decimal('precio_m2', 14, 2)->default(0);
             // Ruta de la foto dentro de storage/app/public (ej. servicios/abc123.jpg)
             $table->string('imagen')->nullable();
             $table->string('estado', 25)->default('activo');
+        });
+
+        // Materiales que se pueden usar con cada servicio y su valor por m² PARA ese servicio
+        Schema::create('servicio_material', function (Blueprint $table) {
+            $table->increments('id_servicio_material');
+            $table->unsignedInteger('id_servicio');
+            $table->string('nombre', 100);
+            $table->decimal('precio_m2', 14, 2)->default(0);
+
+            // Un servicio no puede tener dos veces el mismo material
+            $table->unique(['id_servicio', 'nombre']);
+            $table->foreign('id_servicio')->references('id_servicio')->on('servicio')->cascadeOnDelete();
         });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('servicio_material');
         Schema::dropIfExists('servicio');
     }
 };

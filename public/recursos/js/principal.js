@@ -27,18 +27,17 @@
 
   const formatoPesos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
   const servicios = leerServicios();
+  // Página de cotizar (Laravel deja la URL en la sección de servicios)
+  const urlCotizar = document.querySelector('[data-carrusel=servicios]')?.dataset.urlCotizar || '';
 
   // 1) Nombre de la empresa en el título, la barra y el pie
   document.title = `${empresa.nombre} | Construimos con solidez`;
   document.querySelectorAll('[data-empresa]').forEach((el) => { el.textContent = empresa.nombre; });
 
-  // 2) Todos los botones "cotizar" apuntan al mismo link de WhatsApp
-  document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = empresa.whatsapp; });
-
-  // 3) Obra animada de la portada
+  // 2) Obra animada de la portada
   dibujarEscena(document.getElementById('escena'));
 
-  // 4) Cinta amarilla: los servicios, repetidos para que el bucle no tenga saltos.
+  // 3) Cinta amarilla: los servicios, repetidos para que el bucle no tenga saltos.
   //    Sin servicios, la cinta no se muestra.
   const cinta = document.querySelector('.cinta');
   if (servicios.length) {
@@ -47,21 +46,24 @@
     cinta.style.display = 'none';
   }
 
-  // 5) Carruseles: se adaptan los datos al formato que espera crearCarrusel()
+  // 4) Carruseles: se adaptan los datos al formato que espera crearCarrusel()
   const elementosPorCarrusel = {
     servicios: servicios.map((s) => {
-      const desde = s.precio_base > 0 ? `Desde ${formatoPesos.format(s.precio_base)}` : '';
+      // En la tarjeta solo se muestra el valor del servicio por metro cuadrado
+      const porM2 = s.precio_m2 > 0 ? `${formatoPesos.format(s.precio_m2)} por m²` : '';
       return {
         id: s.id_servicio,
         titulo: s.nombre,
-        subtitulo: desde || 'Clic para ver más',
+        subtitulo: porM2 || 'Clic para ver más',
         descripcion: s.descripcion || '',
-        etiquetas: desde ? [desde] : [],
+        etiquetas: porM2 ? [porM2] : [],
         imagen: s.imagen,
         inicial: s.nombre.charAt(0).toUpperCase(),
+        enlace: urlCotizar ? `${urlCotizar}?servicio=${s.id_servicio}` : '',
+        textoBoton: 'Cotizar este servicio',
       };
     }),
-    proyectos: proyectos.map((p) => ({ titulo: p.titulo, subtitulo: `${p.ciudad} · ${p.anio}`, descripcion: p.descripcion, etiquetas: [p.ciudad, p.anio, p.tipo] })),
+    proyectos: proyectos.map((p) => ({ titulo: p.titulo, subtitulo: `${p.ciudad} · ${p.anio}`, descripcion: p.descripcion, etiquetas: [p.ciudad, p.anio, p.tipo], enlace: urlCotizar, textoBoton: 'Cotizar un proyecto así' })),
   };
   const textoVacio = {
     servicios: 'Pronto publicaremos nuestros servicios.',
@@ -75,10 +77,10 @@
       seccion.querySelector('.zona').replaceChildren(crear('p', 'sin-elementos', textoVacio[tipo] || ''));
       return;
     }
-    crearCarrusel(seccion, elementos, empresa.whatsapp);
+    crearCarrusel(seccion, elementos);
   });
 
-  // 6) Datos de contacto del pie (una línea por elemento)
+  // 5) Datos de contacto del pie (una línea por elemento)
   document.querySelectorAll('[data-contacto]').forEach((parrafo) => {
     contacto[parrafo.dataset.contacto].forEach((linea, i) => {
       if (i) parrafo.append(document.createElement('br'));
@@ -86,6 +88,6 @@
     });
   });
 
-  // 7) Animaciones
+  // 6) Animaciones
   iniciarAnimaciones();
 })();

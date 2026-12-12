@@ -84,3 +84,18 @@ a.page-link:hover{background:var(--fondo-claro)}
 .celda-servicio{display:flex;align-items:center;gap:12px}
 .miniatura{width:64px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--borde);flex-shrink:0}
 input[type=file]{padding:8px}
+
+/* Estados de cotizacion */
+.insignia-pendiente{background:#FFF1D6;color:#8A5A00}
+.insignia-revision{background:#DDEFFA;color:#005F92}
+.insignia-aprobada{background:#E6F4EA;color:#1E6B34}
+.insignia-rechazada{background:#FDECEA;color:#B3261E}
+.insignia-cancelada{background:#ECEEF2;color:var(--texto-suave)}
+.adm-buscar select{max-width:210px}
+
+/* Materiales de un servicio */
+.materiales{border:1px solid var(--borde);border-radius:10px;padding:16px;margin:0 0 18px}
+.materiales legend{padding:0 8px;font-weight:700;color:var(--azul)}
+.fila-material{display:grid;grid-template-columns:1fr 190px auto;gap:10px;margin-bottom:10px;align-items:center}
+.fila-material .btn{white-space:nowrap}
+@media (max-width:640px){.fila-material{grid-template-columns:1fr}}

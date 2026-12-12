@@ -5,7 +5,7 @@
  * elementos: fichas, flechas y el cuadro ampliado que aparece al hacer
  * clic en la ficha central. Se usa así:
  *
- *   crearCarrusel(seccion, elementos, enlaceWhatsapp);
+ *   crearCarrusel(seccion, elementos);
  *
  * Cómo se ve cada ficha (posición, giro y tamaño) lo decide el CSS según
  * el atributo data-posicion (0 = centro, ±1, ±2 = laterales) y la clase
@@ -64,10 +64,9 @@ function ponerFoto(marcador, elemento) {
 
 /**
  * @param {HTMLElement} seccion   Sección con una zona ".zona" donde se dibuja el carrusel.
- * @param {Array<{id?:number, titulo:string, subtitulo:string, descripcion:string, etiquetas:string[], imagen?:string|null, inicial?:string}>} elementos
- * @param {string} whatsapp       Link del botón "Cotizar" del cuadro ampliado.
+ * @param {Array<{id?:number, titulo:string, subtitulo:string, descripcion:string, etiquetas:string[], imagen?:string|null, inicial?:string, enlace?:string, textoBoton?:string}>} elementos
  */
-function crearCarrusel(seccion, elementos, whatsapp) {
+function crearCarrusel(seccion, elementos) {
   const zona = seccion.querySelector('.zona');
   const total = elementos.length;
   if (total === 0) return;            // sin elementos no se dibuja nada
@@ -101,9 +100,6 @@ function crearCarrusel(seccion, elementos, whatsapp) {
   const etiquetas = crear('div', 'etiquetas');
   const descripcion = crear('p', 'descripcion-detalle');
   const cotizar = crear('a', 'boton', 'Cotizar');
-  cotizar.href = whatsapp;
-  cotizar.target = '_blank';
-  cotizar.rel = 'noopener';
   const informacion = crear('div', 'informacion');
   informacion.append(crear('div', 'franja'), contador, titulo, etiquetas, descripcion, cotizar);
   const cerrar = crearBoton('cerrar', 'Volver al carrusel', ICONOS.cerrar);
@@ -134,7 +130,11 @@ function crearCarrusel(seccion, elementos, whatsapp) {
     contador.textContent = `${String(actual + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     titulo.textContent = elemento.titulo;
     ponerFoto(marcadorAmpliada, elemento);
-    cotizar.dataset.servicio = elemento.id ?? ''; // el módulo de cotizaciones usará este id
+    cotizar.dataset.servicio = elemento.id ?? '';
+    // El botón lleva a la página de cotizar.
+    cotizar.href = elemento.enlace || '#';
+    cotizar.textContent = elemento.textoBoton || 'Cotizar';
+    cotizar.style.display = elemento.enlace ? '' : 'none'; // sin enlace no hay botón
     descripcion.textContent = elemento.descripcion;
     etiquetas.replaceChildren(...elemento.etiquetas.map((texto) => crear('span', '', texto)));
   }

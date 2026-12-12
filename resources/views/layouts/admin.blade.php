@@ -21,6 +21,7 @@
 <div class="adm-cuerpo">
   <aside class="adm-menu" aria-label="Administración">
     <a href="{{ route('admin.servicios.index') }}" @class(['activo' => request()->routeIs('admin.servicios.*')])>Servicios</a>
+    <a href="{{ route('admin.cotizaciones.index') }}" @class(['activo' => request()->routeIs('admin.cotizaciones.*')])>Cotizaciones</a>
   </aside>
 
   <main class="adm-contenido">

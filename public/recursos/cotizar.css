@@ -1,0 +1,58 @@
+/* Paginas del cliente: cotizar, mis cotizaciones y detalle */
+.cliente-cuerpo{display:flex;justify-content:center;min-height:calc(100vh - 64px)}
+.cliente-cuerpo .adm-contenido{max-width:1100px;width:100%}
+.subtexto{color:var(--texto-suave);margin:0 0 20px;max-width:760px}
+.lista-errores{margin:0;padding-left:18px}
+
+/* Renglones de la cotizacion */
+.cot-grid{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
+.cot-lista{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.linea{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px;
+  transition:border-color .25s,box-shadow .25s;animation:cot-entra .4s ease both;animation-delay:calc(var(--n,0) * 60ms)}
+.linea.activo{border-color:var(--azul);box-shadow:0 8px 22px rgba(0,119,182,.14)}
+.linea-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.linea-num{font:700 1.15rem 'Barlow Condensed',sans-serif;color:var(--azul);text-transform:uppercase;letter-spacing:.03em}
+.linea-quitar{font:600 .9rem Barlow,sans-serif;color:var(--rojo);background:none;border:0;cursor:pointer;padding:4px 8px;border-radius:6px}
+.linea-quitar:hover{background:#FDECEA}
+.linea-campos{display:grid;grid-template-columns:1.3fr 1.3fr 150px;gap:0 14px}
+.linea-campos .campo{margin-bottom:10px}
+.linea-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--borde);padding-top:12px}
+.linea-desglose{color:var(--texto-suave);font-size:.9rem}
+.linea-subtotal{font:700 1.4rem 'Barlow Condensed',sans-serif;color:var(--texto)}
+.agregar-servicio{width:100%;padding:12px 16px;border-style:dashed}
+
+/* Resumen fijo */
+.resumen{position:sticky;top:84px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:22px;animation:cot-entra .5s ease both .15s}
+.resumen h2{margin:0 0 4px;font:700 1.4rem 'Barlow Condensed',sans-serif;color:var(--azul);text-transform:uppercase}
+.resumen-cuenta{margin:0 0 16px;color:var(--texto-suave)}
+.resumen-etiqueta{margin:0;color:var(--texto-suave);font-size:.9rem}
+.total{margin:0 0 18px;font:700 2.3rem 'Barlow Condensed',sans-serif;color:var(--azul)}
+.total.pop{animation:cot-pop .35s ease}
+.ancho{width:100%;text-align:center;padding:12px 16px;font-size:1rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.resumen-nota{margin:14px 0 0;font-size:.85rem;color:var(--texto-suave)}
+.sin-servicios{background:#fff;border:1px dashed var(--borde);border-radius:12px;padding:40px;text-align:center;color:var(--texto-suave)}
+
+/* Detalle */
+.insignia-grande{font-size:1rem;padding:5px 16px}
+.total-fila{font-weight:700;border-top:2px solid var(--azul)}
+.total-valor{color:var(--azul);font-size:1.2rem}
+.ficha-cliente{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:18px;margin-bottom:18px}
+.ficha-cliente span{display:block;color:var(--texto-suave);font-size:.85rem}
+.formulario-estado{margin-top:20px;max-width:420px}
+
+@keyframes cot-entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cot-pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+@media (max-width:900px){
+  .cot-grid{grid-template-columns:1fr}
+  .resumen{position:static}
+  .linea-campos{grid-template-columns:1fr}
+  .adm-barra,.adm-usuario{flex-wrap:wrap}
+  .adm-usuario{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .linea,.resumen,.total.pop{animation:none;transition:none}
+}
+
+.desglose{display:block;color:var(--texto-suave);font-size:.78rem;font-weight:400}

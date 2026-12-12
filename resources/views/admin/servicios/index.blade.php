@@ -21,7 +21,8 @@
     <thead>
       <tr>
         <th>Nombre</th>
-        <th>Precio base</th>
+        <th>Valor por m²</th>
+        <th>Materiales</th>
         <th>Estado</th>
         <th>En cotizaciones</th>
         <th class="der">Acciones</th>
@@ -43,9 +44,10 @@
               </div>
             </div>
           </td>
-          <td>${{ number_format($servicio->precio_base, 0, ',', '.') }}</td>
+          <td>${{ number_format($servicio->precio_m2, 0, ',', '.') }}</td>
+          <td>{{ $servicio->materiales_count }}</td>
           <td><span class="insignia insignia-{{ $servicio->estado }}">{{ ucfirst($servicio->estado) }}</span></td>
-          <td>{{ $servicio->cotizaciones_count }}</td>
+          <td>{{ $servicio->detalles_count }}</td>
           <td class="der">
             <a class="btn btn-contorno-azul" href="{{ route('admin.servicios.edit', $servicio) }}">Editar</a>
             <form class="en-linea" method="POST" action="{{ route('admin.servicios.destroy', $servicio) }}"
@@ -58,7 +60,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="5" class="vacio">
+          <td colspan="6" class="vacio">
             {{ $buscar !== '' ? 'No hay servicios que coincidan con tu búsqueda.' : 'Aún no hay servicios. Crea el primero con el botón "Nuevo servicio".' }}
           </td>
         </tr>

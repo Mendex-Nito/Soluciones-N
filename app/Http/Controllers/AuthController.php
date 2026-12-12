@@ -65,7 +65,7 @@ class AuthController extends Controller
         Auth::login($usuario);
         $request->session()->regenerate();
 
-        return redirect()->route('inicio')->with('exito', '¡Cuenta creada! Ya puedes pedir tu cotización.');
+        return redirect()->intended(route('inicio'))->with('exito', '¡Cuenta creada! Ya puedes pedir tu cotización.');
     }
 
     public function logout(Request $request): RedirectResponse

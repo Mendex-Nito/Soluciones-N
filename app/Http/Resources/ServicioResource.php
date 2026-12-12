@@ -7,7 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Define EXACTAMENTE que campos de un servicio salen en el JSON
- * (lo usan la API y tambien la pagina de inicio).
+ * (lo usan la API, la pagina de inicio y la pagina de cotizar).
  */
 class ServicioResource extends JsonResource
 {
@@ -17,9 +17,18 @@ class ServicioResource extends JsonResource
             'id_servicio' => $this->id_servicio,
             'nombre' => $this->nombre,
             'descripcion' => $this->descripcion,
-            'precio_base' => (float) $this->precio_base,
+            'precio_m2' => (float) $this->precio_m2,
             'imagen' => $this->imagen_url,
             'estado' => $this->estado,
+            // Solo sale cuando los materiales fueron cargados con ->with('materiales')
+            'materiales' => $this->whenLoaded('materiales', fn () => $this->materiales
+                ->sortBy('nombre')
+                ->map(fn ($m) => [
+                    'id_servicio_material' => $m->id_servicio_material,
+                    'nombre' => $m->nombre,
+                    'precio_m2' => (float) $m->precio_m2,
+                ])
+                ->values()),
         ];
     }
 }
