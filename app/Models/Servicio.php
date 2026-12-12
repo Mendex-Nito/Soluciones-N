@@ -13,9 +13,9 @@ class Servicio extends Model
     protected $primaryKey = 'id_servicio';
     public $timestamps = false;
 
-    protected $fillable = ['nombre', 'descripcion', 'precio_base', 'estado', 'imagen'];
+    protected $fillable = ['nombre', 'descripcion', 'precio_m2', 'estado', 'imagen'];
 
-    protected $casts = ['precio_base' => 'decimal:2'];
+    protected $casts = ['precio_m2' => 'decimal:2'];
 
     /** URL publica de la foto ($servicio->imagen_url) o null si no tiene. */
     protected function imagenUrl(): Attribute
@@ -37,9 +37,42 @@ class Servicio extends Model
         }
     }
 
-    public function cotizaciones()
+    /** Materiales que se pueden usar con este servicio (cada uno con su valor por m²). */
+    public function materiales()
     {
-        return $this->belongsToMany(Cotizacion::class, 'cotizacion_servicio', 'id_servicio', 'id_cotizacion')
-            ->withPivot('cantidad', 'precio_unitario', 'subtotal');
+        return $this->hasMany(ServicioMaterial::class, 'id_servicio', 'id_servicio');
+    }
+
+    /** Renglones de cotizacion en los que se uso este servicio. */
+    public function detalles()
+    {
+        return $this->hasMany(DetalleCotizacion::class, 'id_servicio', 'id_servicio');
+    }
+
+    /**
+     * Deja los materiales del servicio igual a la lista del formulario:
+     * borra los que ya no estan, actualiza los que siguen y crea los nuevos.
+     * Cada fila: ['id' => (opcional), 'nombre' => ..., 'precio_m2' => ...]
+     */
+    public function sincronizarMateriales(array $filas): void
+    {
+        $existentes = $this->materiales()->pluck('id_servicio_material')->map(fn ($id) => (int) $id)->all();
+        $enviados = collect($filas)->pluck('id')->filter()->map(fn ($id) => (int) $id)->all();
+        $conservar = array_values(array_intersect($existentes, $enviados));
+
+        // 1) Primero se borran los que el administrador quito (evita choques con el nombre unico)
+        $this->materiales()->whereNotIn('id_servicio_material', $conservar)->delete();
+
+        // 2) Luego se actualizan los que siguen y se crean los nuevos
+        foreach ($filas as $fila) {
+            $datos = ['nombre' => trim($fila['nombre']), 'precio_m2' => $fila['precio_m2']];
+            $id = (int) ($fila['id'] ?? 0);
+
+            if ($id && in_array($id, $conservar, true)) {
+                $this->materiales()->where('id_servicio_material', $id)->update($datos);
+            } else {
+                $this->materiales()->create($datos);
+            }
+        }
     }
 }

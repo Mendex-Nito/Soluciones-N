@@ -1,4 +1,14 @@
-@php $editando = $servicio->exists; @endphp
+@php
+    $editando = $servicio->exists;
+    // Filas de materiales: lo que se escribio (si hubo errores) o lo guardado en la base de datos
+    $filasMateriales = old('materiales', $editando
+        ? $servicio->materiales->sortBy('nombre')->map(fn ($m) => [
+            'id' => $m->id_servicio_material,
+            'nombre' => $m->nombre,
+            'precio_m2' => (float) $m->precio_m2,
+        ])->values()->all()
+        : []);
+@endphp
 
 <form class="formulario" method="POST"
       action="{{ $editando ? route('admin.servicios.update', $servicio) : route('admin.servicios.store') }}"
@@ -33,9 +43,9 @@
 
   <div class="dos-col">
     <div class="campo">
-      <label for="precio_base">Precio base (COP)</label>
-      <input id="precio_base" name="precio_base" type="number" min="0" step="any" value="{{ old('precio_base', $servicio->precio_base) }}" required>
-      @error('precio_base')<small class="error-campo">{{ $message }}</small>@enderror
+      <label for="precio_m2">Valor del servicio por m² (COP)</label>
+      <input id="precio_m2" name="precio_m2" type="number" min="0" step="any" value="{{ old('precio_m2', $servicio->precio_m2) }}" required>
+      @error('precio_m2')<small class="error-campo">{{ $message }}</small>@enderror
     </div>
 
     <div class="campo">
@@ -48,6 +58,36 @@
       @error('estado')<small class="error-campo">{{ $message }}</small>@enderror
     </div>
   </div>
+
+  <fieldset class="materiales">
+    <legend>Materiales de este servicio</legend>
+    <p class="ayuda">Agrega los materiales que se pueden usar con este servicio y el valor <strong>por m² de cada material</strong>. El cliente elegirá uno al cotizar, y el valor por m² se suma al del servicio. Si no agregas ninguno, el servicio se cotiza solo con su valor por m².</p>
+
+    <div id="filas-materiales">
+      @foreach ($filasMateriales as $i => $fila)
+        <div class="fila-material">
+          <input type="hidden" name="materiales[{{ $i }}][id]" value="{{ $fila['id'] ?? '' }}">
+          <input type="text" name="materiales[{{ $i }}][nombre]" maxlength="100" value="{{ $fila['nombre'] ?? '' }}" placeholder="Material (ej. Cerámica)" aria-label="Nombre del material" required>
+          <input type="number" name="materiales[{{ $i }}][precio_m2]" min="0" step="any" value="{{ $fila['precio_m2'] ?? '' }}" placeholder="Valor por m²" aria-label="Valor por m² del material" required>
+          <button type="button" class="btn btn-peligro quitar-material">Quitar</button>
+        </div>
+        @error('materiales.' . $i . '.nombre')<small class="error-campo">{{ $message }}</small>@enderror
+        @error('materiales.' . $i . '.precio_m2')<small class="error-campo">{{ $message }}</small>@enderror
+      @endforeach
+    </div>
+    @error('materiales')<small class="error-campo">{{ $message }}</small>@enderror
+
+    <button type="button" id="agregar-material" class="btn btn-contorno-azul">+ Agregar material</button>
+  </fieldset>
+
+  <template id="plantilla-material">
+    <div class="fila-material">
+      <input type="hidden" name="materiales[__I__][id]" value="">
+      <input type="text" name="materiales[__I__][nombre]" maxlength="100" placeholder="Material (ej. Cerámica)" aria-label="Nombre del material" required>
+      <input type="number" name="materiales[__I__][precio_m2]" min="0" step="any" placeholder="Valor por m²" aria-label="Valor por m² del material" required>
+      <button type="button" class="btn btn-peligro quitar-material">Quitar</button>
+    </div>
+  </template>
 
   <div class="acciones-form">
     <button class="btn btn-primario" type="submit">{{ $editando ? 'Guardar cambios' : 'Crear servicio' }}</button>
@@ -63,5 +103,22 @@
     if (!archivo) { vista.hidden = true; return; }
     vista.src = URL.createObjectURL(archivo);
     vista.hidden = false;
+  });
+
+  // Materiales: agregar y quitar filas
+  const filas = document.getElementById('filas-materiales');
+  const plantilla = document.getElementById('plantilla-material');
+  let siguiente = 0; // indice unico para name="materiales[N][...]"
+  filas.querySelectorAll('input[type=text]').forEach((campo) => {
+    const m = campo.name.match(/materiales\[(\d+)\]/);
+    if (m) siguiente = Math.max(siguiente, Number(m[1]) + 1);
+  });
+  document.getElementById('agregar-material').addEventListener('click', () => {
+    filas.insertAdjacentHTML('beforeend', plantilla.innerHTML.replaceAll('__I__', String(siguiente++)));
+    filas.lastElementChild.querySelector('input[type=text]').focus();
+  });
+  filas.addEventListener('click', (e) => {
+    const boton = e.target.closest('.quitar-material');
+    if (boton) boton.closest('.fila-material').remove();
   });
 </script>
