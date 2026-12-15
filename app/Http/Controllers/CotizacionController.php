@@ -26,6 +26,7 @@ class CotizacionController extends Controller
             // Se entrega como arreglo plano; la vista lo deja en un <script type="application/json"> para cotizar.js
             'servicios' => ServicioResource::collection($servicios)->resolve(),
             'preseleccion' => (int) $request->query('servicio'),
+            'maxMetros' => Cotizacion::MAX_METROS,
         ]);
     }
 
@@ -63,20 +64,39 @@ class CotizacionController extends Controller
             }
 
             $metros = round((float) $linea['metros'], 2);
-            $precioServicio = (float) $servicio->precio_m2;
-            $precioMaterial = $material ? (float) $material->precio_m2 : 0.0;
 
-            // Valor del renglon = metros x (valor del servicio por m² + valor del material por m²)
-            $subtotal = round($metros * ($precioServicio + $precioMaterial), 2);
+            // Cantidad de material: si se cobra por m² son los mismos m² del servicio;
+            // si se cobra por ml, el cliente tuvo que escribir cuantos metros lineales necesita.
+            $cantidadMaterial = null;
+            if ($material) {
+                if ($material->unidad === 'ml') {
+                    $metrosLineales = $linea['metros_lineales'] ?? null;
+                    if ($metrosLineales === null || $metrosLineales === '') {
+                        $errores['lineas.' . $clave . '.metros_lineales'] = 'Escribe los metros lineales (ml) de "' . $material->nombre . '".';
+                        continue;
+                    }
+                    $cantidadMaterial = round((float) $metrosLineales, 2);
+                } else {
+                    $cantidadMaterial = $metros;
+                }
+            }
+
+            $precioServicio = (float) $servicio->precio_m2;
+            $precioMaterial = $material ? (float) $material->precio : 0.0;
+
+            // Valor del renglon = m² x valor del servicio por m²  +  cantidad de material x valor del material por su unidad
+            $subtotal = round($metros * $precioServicio + ($cantidadMaterial ?? 0) * $precioMaterial, 2);
             $total += $subtotal;
 
             $detalles[] = [
                 'id_servicio' => $servicio->id_servicio,
                 'id_servicio_material' => $material?->id_servicio_material,
                 'material' => $material?->nombre,
+                'unidad_material' => $material?->unidad,
                 'metros' => $metros,
+                'cantidad_material' => $cantidadMaterial,
                 'precio_servicio_m2' => $precioServicio,
-                'precio_material_m2' => $precioMaterial,
+                'precio_material' => $precioMaterial,
                 'subtotal' => $subtotal,
             ];
         }
@@ -86,8 +106,8 @@ class CotizacionController extends Controller
         }
 
         $total = round($total, 2);
-        if ($total > 999999999999.99) { // limite de la columna decimal(14,2)
-            return back()->withInput()->withErrors(['lineas' => 'El total supera el valor máximo permitido. Reduce los metros cuadrados.']);
+        if ($total > Cotizacion::MAX_TOTAL) { // limite de las columnas decimal(16,2)
+            return back()->withInput()->withErrors(['lineas' => 'El total supera el valor máximo permitido. Reduce los metros o divide la cotización.']);
         }
 
         $usuario = $request->user();

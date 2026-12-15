@@ -22,8 +22,8 @@
       <tr>
         <th>Servicio</th>
         <th>Material</th>
-        <th class="der">m²</th>
-        <th class="der">Valor por m²</th>
+        <th class="der">Medidas</th>
+        <th class="der">Valores unitarios</th>
         <th class="der">Subtotal</th>
       </tr>
     </thead>
@@ -32,12 +32,11 @@
         <tr>
           <td><strong>{{ $detalle->servicio?->nombre }}</strong></td>
           <td>{{ $detalle->material ?: '—' }}</td>
-          <td class="der">{{ rtrim(rtrim(number_format((float) $detalle->metros, 2, ',', '.'), '0'), ',') }}</td>
+          <td class="der">{{ $detalle->medidas }}</td>
           <td class="der">
-            ${{ number_format($detalle->precio_m2, 0, ',', '.') }}
-            @if ($detalle->material)
-              <small class="desglose">servicio ${{ number_format((float) $detalle->precio_servicio_m2, 0, ',', '.') }} + material ${{ number_format((float) $detalle->precio_material_m2, 0, ',', '.') }}</small>
-            @endif
+            @foreach ($detalle->lineasValor() as $linea)
+              <small class="desglose">{{ $linea }}</small>
+            @endforeach
           </td>
           <td class="der">${{ number_format($detalle->subtotal, 0, ',', '.') }}</td>
         </tr>

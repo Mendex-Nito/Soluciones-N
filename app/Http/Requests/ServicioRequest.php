@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\ServicioMaterial;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -28,11 +29,12 @@ class ServicioRequest extends FormRequest
             ],
             'descripcion' => ['nullable', 'string', 'max:2000'],
             'precio_m2' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
-            // Materiales del servicio (opcional): cada uno con su valor por m²
+            // Materiales del servicio (opcional): cada uno con su unidad (m² o ml) y su valor por esa unidad
             'materiales' => ['nullable', 'array', 'max:30'],
             'materiales.*.id' => ['nullable', 'integer'],
             'materiales.*.nombre' => ['required', 'string', 'max:100', 'distinct:ignore_case'],
-            'materiales.*.precio_m2' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
+            'materiales.*.unidad' => ['nullable', Rule::in(array_keys(ServicioMaterial::UNIDADES))],
+            'materiales.*.precio' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
             'estado' => ['required', Rule::in(['activo', 'inactivo'])],
             'imagen' => [
                 $fotoObligatoria ? 'required' : 'nullable',
@@ -56,10 +58,11 @@ class ServicioRequest extends FormRequest
             'materiales.*.nombre.required' => 'Escribe el nombre del material.',
             'materiales.*.nombre.max' => 'El nombre del material no puede pasar de 100 caracteres.',
             'materiales.*.nombre.distinct' => 'No repitas el mismo material en un servicio.',
-            'materiales.*.precio_m2.required' => 'Escribe el valor por m² de cada material.',
-            'materiales.*.precio_m2.numeric' => 'El valor por m² del material debe ser un número.',
-            'materiales.*.precio_m2.min' => 'El valor por m² del material no puede ser negativo.',
-            'materiales.*.precio_m2.max' => 'El valor por m² del material es demasiado alto.',
+            'materiales.*.unidad.in' => 'La unidad del material debe ser metro cuadrado (m²) o metro lineal (ml).',
+            'materiales.*.precio.required' => 'Escribe el valor de cada material.',
+            'materiales.*.precio.numeric' => 'El valor del material debe ser un número.',
+            'materiales.*.precio.min' => 'El valor del material no puede ser negativo.',
+            'materiales.*.precio.max' => 'El valor del material es demasiado alto.',
             'estado.required' => 'Elige un estado.',
             'estado.in' => 'El estado debe ser activo o inactivo.',
             'imagen.required' => 'Sube una foto del servicio.',

@@ -16,6 +16,12 @@ class Cotizacion extends Model
         'cancelada' => 'Cancelada',
     ];
 
+    /** Maximo de m² (o de ml) por renglon: 1.000.000. Lo usan la validacion y cotizar.js. */
+    public const MAX_METROS = 1000000;
+
+    /** Mayor total que cabe en las columnas decimal(16,2) (total_estimado y subtotal). */
+    public const MAX_TOTAL = 99999999999999.99;
+
     protected $table = 'cotizacion';
     protected $primaryKey = 'id_cotizacion';
     public $timestamps = false;

@@ -16,6 +16,19 @@
 .linea-quitar:hover{background:#FDECEA}
 .linea-campos{display:grid;grid-template-columns:1.3fr 1.3fr 150px;gap:0 14px}
 .linea-campos .campo{margin-bottom:10px}
+.campo-ml{grid-column:3}  /* debajo de los m²: solo aparece si el material se cobra por ml */
+/* La fila con el foco queda por encima de las siguientes para que su lista de materiales no se tape */
+.linea:focus-within{position:relative;z-index:5}
+
+/* Buscador de material */
+.buscador{position:relative}
+.buscador-lista{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:240px;overflow-y:auto;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid var(--borde);border-radius:8px;box-shadow:0 10px 24px rgba(11,37,54,.16)}
+.buscador-lista[hidden]{display:none}
+.buscador-op{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
+.buscador-op:hover,.buscador-op.resaltada{background:#E8F3FA}
+.buscador-op[aria-selected="true"]{font-weight:700;color:var(--azul)}
+.buscador-precio{color:var(--texto-suave);font-size:.85rem;font-weight:400;white-space:nowrap}
+.buscador-vacio{padding:10px;color:var(--texto-suave);font-size:.9rem}
 .linea-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--borde);padding-top:12px}
 .linea-desglose{color:var(--texto-suave);font-size:.9rem}
 .linea-subtotal{font:700 1.4rem 'Barlow Condensed',sans-serif;color:var(--texto)}
@@ -34,12 +47,6 @@
 .sin-servicios{background:#fff;border:1px dashed var(--borde);border-radius:12px;padding:40px;text-align:center;color:var(--texto-suave)}
 
 /* Detalle */
-.insignia-grande{font-size:1rem;padding:5px 16px}
-.total-fila{font-weight:700;border-top:2px solid var(--azul)}
-.total-valor{color:var(--azul);font-size:1.2rem}
-.ficha-cliente{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:18px;margin-bottom:18px}
-.ficha-cliente span{display:block;color:var(--texto-suave);font-size:.85rem}
-.formulario-estado{margin-top:20px;max-width:420px}
 
 @keyframes cot-entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes cot-pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -48,6 +55,7 @@
   .cot-grid{grid-template-columns:1fr}
   .resumen{position:static}
   .linea-campos{grid-template-columns:1fr}
+  .campo-ml{grid-column:auto}
   .adm-barra,.adm-usuario{flex-wrap:wrap}
   .adm-usuario{gap:10px}
 }
@@ -55,4 +63,3 @@
   .linea,.resumen,.total.pop{animation:none;transition:none}
 }
 
-.desglose{display:block;color:var(--texto-suave);font-size:.78rem;font-weight:400}

@@ -44,7 +44,7 @@ class ServicioApiController extends Controller
     }
 
     // POST /api/servicios  (solo administrador)
-    // Foto opcional ("imagen", multipart) y materiales opcionales: "materiales": [{"nombre":"Cerámica","precio_m2":60000}]
+    // Foto opcional ("imagen", multipart) y materiales opcionales: "materiales": [{"nombre":"Cerámica","unidad":"m2","precio":60000}] (unidad: m2 o ml; si falta, m2)
     public function store(ServicioRequest $request): JsonResponse
     {
         $datos = $request->safe()->except(['imagen', 'materiales']);

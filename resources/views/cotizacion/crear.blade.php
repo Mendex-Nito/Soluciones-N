@@ -10,7 +10,7 @@
 <div class="adm-encabezado">
   <h1>Solicita tu cotización</h1>
 </div>
-<p class="subtexto">Elige el servicio, el material y los metros cuadrados que necesitas. El valor se calcula al instante con el valor por m² del servicio más el del material. Si quieres cotizar más de un servicio, agrégalo con el botón de abajo.</p>
+<p class="subtexto">Elige el servicio, el material y los metros que necesitas. El valor se calcula al instante: los m² por el valor del servicio más el material, que se cobra por m² o por metro lineal (ml) según el que elijas. Puedes buscar el material escribiendo su nombre. Si quieres cotizar más de un servicio, agrégalo con el botón de abajo.</p>
 
 @if ($errors->any())
   <div class="alerta alerta-error" role="alert">
@@ -45,7 +45,7 @@
 
     {{-- Servicios activos con sus materiales: los usa cotizar.js para calcular en vivo --}}
     @php
-    $datosCotizacion = ['servicios' => $servicios, 'preseleccion' => $preseleccion, 'previas' => old('lineas', [])];
+    $datosCotizacion = ['servicios' => $servicios, 'preseleccion' => $preseleccion, 'maxMetros' => $maxMetros, 'previas' => old('lineas', [])];
     @endphp
     <script id="datos-cotizacion" type="application/json">@json($datosCotizacion)</script>
   </form>

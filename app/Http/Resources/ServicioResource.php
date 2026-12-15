@@ -26,7 +26,8 @@ class ServicioResource extends JsonResource
                 ->map(fn ($m) => [
                     'id_servicio_material' => $m->id_servicio_material,
                     'nombre' => $m->nombre,
-                    'precio_m2' => (float) $m->precio_m2,
+                    'unidad' => $m->unidad,            // 'm2' o 'ml'
+                    'precio' => (float) $m->precio,    // valor por UNA unidad (por m² o por ml)
                 ])
                 ->values()),
         ];

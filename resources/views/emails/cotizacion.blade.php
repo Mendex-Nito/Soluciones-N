@@ -12,8 +12,8 @@
           <tr style="background:#EEF1F5;text-align:left">
             <th style="padding:10px">Servicio</th>
             <th style="padding:10px">Material</th>
-            <th style="padding:10px;text-align:right">m²</th>
-            <th style="padding:10px;text-align:right">Valor por m²</th>
+            <th style="padding:10px;text-align:right">Medidas</th>
+            <th style="padding:10px;text-align:right">Valores unitarios</th>
             <th style="padding:10px;text-align:right">Subtotal</th>
           </tr>
         </thead>
@@ -22,8 +22,8 @@
             <tr>
               <td style="padding:10px;border-top:1px solid #E3E8EE">{{ $detalle->servicio?->nombre }}</td>
               <td style="padding:10px;border-top:1px solid #E3E8EE">{{ $detalle->material ?: '—' }}</td>
-              <td style="padding:10px;border-top:1px solid #E3E8EE;text-align:right">{{ rtrim(rtrim(number_format((float) $detalle->metros, 2, ',', '.'), '0'), ',') }}</td>
-              <td style="padding:10px;border-top:1px solid #E3E8EE;text-align:right">${{ number_format($detalle->precio_m2, 0, ',', '.') }}</td>
+              <td style="padding:10px;border-top:1px solid #E3E8EE;text-align:right">{{ $detalle->medidas }}</td>
+              <td style="padding:10px;border-top:1px solid #E3E8EE;text-align:right;font-size:13px;color:#4A5568">{!! implode('<br>', array_map('e', $detalle->lineasValor())) !!}</td>
               <td style="padding:10px;border-top:1px solid #E3E8EE;text-align:right">${{ number_format($detalle->subtotal, 0, ',', '.') }}</td>
             </tr>
           @endforeach
@@ -36,7 +36,7 @@
         </tfoot>
       </table>
 
-      <p style="margin:20px 0 0;font-size:13px;color:#4A5568;line-height:1.5">Este valor es un estimado calculado con el valor por m² de cada servicio y material. El valor definitivo se confirma después de revisar tu solicitud.</p>
+      <p style="margin:20px 0 0;font-size:13px;color:#4A5568;line-height:1.5">Este valor es un estimado calculado con el valor por m² de cada servicio y el valor por unidad (m² o ml) de cada material. El valor definitivo se confirma después de revisar tu solicitud.</p>
     </div>
   </div>
 </body>
