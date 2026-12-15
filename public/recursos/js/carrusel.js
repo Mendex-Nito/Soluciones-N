@@ -5,7 +5,7 @@
  * elementos: fichas, flechas y el cuadro ampliado que aparece al hacer
  * clic en la ficha central. Se usa así:
  *
- *   crearCarrusel(seccion, elementos, enlaceWhatsapp);
+ *   crearCarrusel(seccion, elementos);
  *
  * Cómo se ve cada ficha (posición, giro y tamaño) lo decide el CSS según
  * el atributo data-posicion (0 = centro, ±1, ±2 = laterales) y la clase
@@ -43,13 +43,33 @@ function posicionRelativa(i, actual, total) {
 }
 
 /**
- * @param {HTMLElement} seccion   Sección con una zona ".zona" donde se dibuja el carrusel.
- * @param {Array<{titulo:string, subtitulo:string, descripcion:string, etiquetas:string[]}>} elementos
- * @param {string} whatsapp       Link del botón "Cotizar" del cuadro ampliado.
+ * Muestra la foto del elemento dentro del recuadro ".marcador".
+ * Sin foto, deja el texto de relleno (la inicial del servicio o "[FOTO]").
  */
-function crearCarrusel(seccion, elementos, whatsapp) {
+function ponerFoto(marcador, elemento) {
+  if (elemento.imagen) {
+    marcador.classList.add('foto');
+    marcador.textContent = '';
+    marcador.style.backgroundImage = `url("${encodeURI(elemento.imagen)}")`;
+    marcador.setAttribute('role', 'img');
+    marcador.setAttribute('aria-label', elemento.titulo);
+  } else {
+    marcador.classList.remove('foto');
+    marcador.style.backgroundImage = '';
+    marcador.removeAttribute('role');
+    marcador.removeAttribute('aria-label');
+    marcador.textContent = elemento.inicial || '[FOTO]';
+  }
+}
+
+/**
+ * @param {HTMLElement} seccion   Sección con una zona ".zona" donde se dibuja el carrusel.
+ * @param {Array<{id?:number, titulo:string, subtitulo:string, descripcion:string, etiquetas:string[], imagen?:string|null, inicial?:string, enlace?:string, textoBoton?:string}>} elementos
+ */
+function crearCarrusel(seccion, elementos) {
   const zona = seccion.querySelector('.zona');
   const total = elementos.length;
+  if (total === 0) return;            // sin elementos no se dibuja nada
   let actual = Math.floor(total / 2); // ficha central
   let abierta = false;                // ¿está el cuadro ampliado a la vista?
 
@@ -59,7 +79,9 @@ function crearCarrusel(seccion, elementos, whatsapp) {
     ficha.type = 'button';
     const leyenda = crear('span', 'leyenda');
     leyenda.append(crear('span', 'titulo-ficha', elemento.titulo), crear('small', '', elemento.subtitulo));
-    ficha.append(crear('span', 'marcador', '[FOTO]'), leyenda);
+    const marcador = crear('span', 'marcador');
+    ponerFoto(marcador, elemento);
+    ficha.append(marcador, leyenda);
     return ficha;
   });
   const contenedorFichas = crear('div', 'fichas');
@@ -70,6 +92,7 @@ function crearCarrusel(seccion, elementos, whatsapp) {
   // ---------- 2. Flechas (quedan al margen, también con el cuadro ampliado) ----------
   const anterior = crearBoton('flecha anterior', 'Anterior', ICONOS.anterior);
   const siguiente = crearBoton('flecha siguiente', 'Siguiente', ICONOS.siguiente);
+  if (total < 2) { anterior.style.display = 'none'; siguiente.style.display = 'none'; } // con una sola ficha no hay a dónde ir
 
   // ---------- 3. Cuadro ampliado ----------
   const contador = crear('p', 'contador');
@@ -77,15 +100,14 @@ function crearCarrusel(seccion, elementos, whatsapp) {
   const etiquetas = crear('div', 'etiquetas');
   const descripcion = crear('p', 'descripcion-detalle');
   const cotizar = crear('a', 'boton', 'Cotizar');
-  cotizar.href = whatsapp;
-  cotizar.target = '_blank';
-  cotizar.rel = 'noopener';
   const informacion = crear('div', 'informacion');
   informacion.append(crear('div', 'franja'), contador, titulo, etiquetas, descripcion, cotizar);
   const cerrar = crearBoton('cerrar', 'Volver al carrusel', ICONOS.cerrar);
   const ampliada = crear('div', 'ampliada');
   ampliada.hidden = true;
-  ampliada.append(crear('span', 'marcador', '[FOTO]'), informacion, cerrar);
+  const marcadorAmpliada = crear('span', 'marcador');
+  ponerFoto(marcadorAmpliada, elementos[actual]);
+  ampliada.append(marcadorAmpliada, informacion, cerrar);
 
   zona.replaceChildren(anterior, siguiente, vitrina, ampliada);
 
@@ -107,6 +129,12 @@ function crearCarrusel(seccion, elementos, whatsapp) {
     const elemento = elementos[actual];
     contador.textContent = `${String(actual + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     titulo.textContent = elemento.titulo;
+    ponerFoto(marcadorAmpliada, elemento);
+    cotizar.dataset.servicio = elemento.id ?? '';
+    // El botón lleva a la página de cotizar.
+    cotizar.href = elemento.enlace || '#';
+    cotizar.textContent = elemento.textoBoton || 'Cotizar';
+    cotizar.style.display = elemento.enlace ? '' : 'none'; // sin enlace no hay botón
     descripcion.textContent = elemento.descripcion;
     etiquetas.replaceChildren(...elemento.etiquetas.map((texto) => crear('span', '', texto)));
   }

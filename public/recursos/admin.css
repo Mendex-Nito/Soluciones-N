@@ -77,3 +77,52 @@ a.page-link:hover{background:var(--fondo-claro)}
   .dos-col{grid-template-columns:1fr}
   .adm-barra{padding:10px 16px}
 }
+
+/* Fotos de servicios */
+.foto-actual{display:block;max-width:260px;max-height:170px;border-radius:10px;border:1px solid var(--borde);margin:0 0 10px;object-fit:cover}
+.ayuda{display:block;color:var(--texto-suave);font-size:.85rem;margin-top:4px}
+.celda-servicio{display:flex;align-items:center;gap:12px}
+.miniatura{width:64px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--borde);flex-shrink:0}
+input[type=file]{padding:8px}
+
+/* Estados de cotizacion */
+.insignia-pendiente{background:#FFF1D6;color:#8A5A00}
+.insignia-revision{background:#DDEFFA;color:#005F92}
+.insignia-aprobada{background:#E6F4EA;color:#1E6B34}
+.insignia-rechazada{background:#FDECEA;color:#B3261E}
+.insignia-cancelada{background:#ECEEF2;color:var(--texto-suave)}
+.adm-buscar select{max-width:210px}
+
+/* Materiales de un servicio */
+.materiales{border:1px solid var(--borde);border-radius:10px;padding:16px;margin:0 0 18px}
+.materiales legend{padding:0 8px;font-weight:700;color:var(--azul)}
+.fila-material{display:grid;grid-template-columns:1fr 190px 170px auto;gap:10px;margin-bottom:10px;align-items:center}
+.fila-material-cab{margin-bottom:6px;font-size:.85rem;font-weight:600;color:var(--texto-suave)}
+.fila-material .btn{white-space:nowrap}
+@media (max-width:640px){.fila-material{grid-template-columns:1fr}.fila-material-cab{display:none}}
+
+/* Detalle de una cotizacion (lo usan el panel admin y la vista del cliente) */
+.insignia-grande{font-size:1rem;padding:5px 16px}
+.total-fila{font-weight:700;border-top:2px solid var(--azul)}
+.total-valor{color:var(--azul);font-size:1.2rem}
+.ficha-cliente{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:18px;margin-bottom:18px}
+.ficha-cliente span{display:block;color:var(--texto-suave);font-size:.85rem}
+.formulario-estado{margin-top:20px;max-width:420px}
+.desglose{display:block;color:var(--texto-suave);font-size:.78rem;font-weight:400}
+
+/* Buscadores del historial de cotizaciones: cada campo con su etiqueta */
+.adm-buscar{align-items:flex-end}
+.adm-buscar label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px;max-width:380px;font-size:.85rem;font-weight:600;color:var(--texto-suave)}
+.adm-buscar label input,.adm-buscar label select{flex:none;width:100%;max-width:none;height:50px;font-weight:400;color:var(--texto)}  /* misma altura para que las etiquetas queden alineadas */
+.adm-buscar .campo-estado{flex:0 1 210px;min-width:160px}
+.resultado-busqueda{margin:0 0 12px;color:var(--texto-suave)}
+.resultado-busqueda strong{color:var(--texto)}
+.adm-buscar .campo-buscar{flex:1 1 420px;max-width:620px}
+
+/* Reportes: cajas de resumen y filtros por fecha */
+.adm-buscar .campo-fecha{flex:0 1 170px;min-width:150px}
+.resumen-cajas{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.caja-dato{flex:1 1 180px;max-width:300px;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 16px}
+.caja-dato span{display:block;font-size:.85rem;color:var(--texto-suave)}
+.caja-dato strong{display:block;font-size:1.35rem;color:var(--azul);margin-top:2px}
+.resumen-estados{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}

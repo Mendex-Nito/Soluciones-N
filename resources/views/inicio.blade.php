@@ -1,4 +1,4 @@
-﻿@extends('layouts.base')
+@extends('layouts.base')
 
 @section('titulo', '[Nombre constructora] | Construimos con solidez')
 @section('atributos_body', 'id="arriba"')
@@ -15,6 +15,7 @@
 
 @push('estilos')
 <link rel="stylesheet" href="{{ asset('recursos/cuenta.css') }}">
+<link rel="stylesheet" href="{{ asset('recursos/servicios.css') }}">
 @endpush
 <!-- fin desplegable de usuario -->
  
@@ -22,7 +23,7 @@
 <header class="barra">
   <a class="logotipo" href="#arriba"><span class="logo-caja">LOGO</span><span data-empresa></span></a>
   <nav aria-label="Principal">
-    <a class="boton" data-whatsapp href="#" target="_blank" rel="noopener">Solicita tu asesoría</a>
+    <a class="boton" href="{{ route('cotizacion.crear') }}">Solicita tu cotización</a>
     <a href="#proyectos">Proyectos realizados</a>
     <a href="#contacto">Contacto</a>
     <a href="#nosotros">Acerca de nosotros</a> 
@@ -53,7 +54,7 @@
         </h1>
         <p class="aparece" style="--demora:1.1s">Somos una constructora comprometida con levantar espacios seguros, bien acabados y a la medida de cada cliente. Acompañamos tu obra desde la idea hasta la entrega.</p>
         <div class="acciones aparece" style="--demora:1.3s">
-          <a class="boton" data-whatsapp href="#" target="_blank" rel="noopener">Solicita tu asesoría</a>
+          <a class="boton" href="{{ route('cotizacion.crear') }}">Solicita tu cotización</a>
           <a class="ver" href="#servicios">Ver servicios <span>↓</span></a>
         </div>
       </div>
@@ -63,9 +64,11 @@
 
   <div class="cinta" aria-hidden="true"><div class="pista" id="pista"></div></div>
 
-  <section id="servicios" class="seccion alterna flujo" data-carrusel="servicios">
+  <section id="servicios" class="seccion alterna flujo" data-carrusel="servicios" data-url-cotizar="{{ route('cotizacion.crear') }}">
     <div class="contenedor"><div class="franja"></div><h2>Nuestros servicios</h2></div>
     <div class="zona"></div>
+    {{-- Servicios activos creados por el administrador: los lee principal.js --}}
+    <script id="datos-servicios" type="application/json">@json($servicios)</script>
   </section>
 
   <section id="proyectos" class="seccion anillo oscura" data-carrusel="proyectos">
