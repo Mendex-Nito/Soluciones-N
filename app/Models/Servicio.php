@@ -37,7 +37,7 @@ class Servicio extends Model
         }
     }
 
-    /** Materiales que se pueden usar con este servicio (cada uno con su valor por m²). */
+    /** Materiales que se pueden usar con este servicio (cada uno con su unidad y su valor por esa unidad). */
     public function materiales()
     {
         return $this->hasMany(ServicioMaterial::class, 'id_servicio', 'id_servicio');
@@ -52,7 +52,7 @@ class Servicio extends Model
     /**
      * Deja los materiales del servicio igual a la lista del formulario:
      * borra los que ya no estan, actualiza los que siguen y crea los nuevos.
-     * Cada fila: ['id' => (opcional), 'nombre' => ..., 'precio_m2' => ...]
+     * Cada fila: ['id' => (opcional), 'nombre' => ..., 'unidad' => 'm2'|'ml' (si falta, 'm2'), 'precio' => ...]
      */
     public function sincronizarMateriales(array $filas): void
     {
@@ -65,7 +65,11 @@ class Servicio extends Model
 
         // 2) Luego se actualizan los que siguen y se crean los nuevos
         foreach ($filas as $fila) {
-            $datos = ['nombre' => trim($fila['nombre']), 'precio_m2' => $fila['precio_m2']];
+            $datos = [
+                'nombre' => trim($fila['nombre']),
+                'unidad' => $fila['unidad'] ?? 'm2',
+                'precio' => $fila['precio'],
+            ];
             $id = (int) ($fila['id'] ?? 0);
 
             if ($id && in_array($id, $conservar, true)) {

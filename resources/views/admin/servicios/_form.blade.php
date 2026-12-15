@@ -1,11 +1,14 @@
 @php
     $editando = $servicio->exists;
+    // Unidades en que se puede cobrar un material
+    $unidades = ['m2' => 'Metro cuadrado (m²)', 'ml' => 'Metro lineal (ml)'];
     // Filas de materiales: lo que se escribio (si hubo errores) o lo guardado en la base de datos
     $filasMateriales = old('materiales', $editando
         ? $servicio->materiales->sortBy('nombre')->map(fn ($m) => [
             'id' => $m->id_servicio_material,
             'nombre' => $m->nombre,
-            'precio_m2' => (float) $m->precio_m2,
+            'unidad' => $m->unidad,
+            'precio' => (float) $m->precio,
         ])->values()->all()
         : []);
 @endphp
@@ -61,18 +64,28 @@
 
   <fieldset class="materiales">
     <legend>Materiales de este servicio</legend>
-    <p class="ayuda">Agrega los materiales que se pueden usar con este servicio y el valor <strong>por m² de cada material</strong>. El cliente elegirá uno al cotizar, y el valor por m² se suma al del servicio. Si no agregas ninguno, el servicio se cotiza solo con su valor por m².</p>
+    <p class="ayuda">Agrega los materiales que se pueden usar con este servicio. Para cada uno elige la <strong>unidad de medida</strong> (metro cuadrado o metro lineal) y el valor <strong>por esa unidad</strong>. El cliente elegirá uno al cotizar: si va por m² usa los mismos m² del servicio; si va por ml, escribirá cuántos metros lineales necesita. Si no agregas ninguno, el servicio se cotiza solo con su valor por m².</p>
+
+    <div class="fila-material fila-material-cab" aria-hidden="true">
+      <span>Material</span><span>Unidad de medida</span><span>Valor por unidad (COP)</span><span></span>
+    </div>
 
     <div id="filas-materiales">
       @foreach ($filasMateriales as $i => $fila)
         <div class="fila-material">
           <input type="hidden" name="materiales[{{ $i }}][id]" value="{{ $fila['id'] ?? '' }}">
           <input type="text" name="materiales[{{ $i }}][nombre]" maxlength="100" value="{{ $fila['nombre'] ?? '' }}" placeholder="Material (ej. Cerámica)" aria-label="Nombre del material" required>
-          <input type="number" name="materiales[{{ $i }}][precio_m2]" min="0" step="any" value="{{ $fila['precio_m2'] ?? '' }}" placeholder="Valor por m²" aria-label="Valor por m² del material" required>
+          <select name="materiales[{{ $i }}][unidad]" aria-label="Unidad de medida del material">
+            @foreach ($unidades as $clave => $texto)
+              <option value="{{ $clave }}" @selected(($fila['unidad'] ?? 'm2') === $clave)>{{ $texto }}</option>
+            @endforeach
+          </select>
+          <input type="number" name="materiales[{{ $i }}][precio]" min="0" step="any" value="{{ $fila['precio'] ?? '' }}" placeholder="Valor por unidad" aria-label="Valor del material por unidad" required>
           <button type="button" class="btn btn-peligro quitar-material">Quitar</button>
         </div>
         @error('materiales.' . $i . '.nombre')<small class="error-campo">{{ $message }}</small>@enderror
-        @error('materiales.' . $i . '.precio_m2')<small class="error-campo">{{ $message }}</small>@enderror
+        @error('materiales.' . $i . '.unidad')<small class="error-campo">{{ $message }}</small>@enderror
+        @error('materiales.' . $i . '.precio')<small class="error-campo">{{ $message }}</small>@enderror
       @endforeach
     </div>
     @error('materiales')<small class="error-campo">{{ $message }}</small>@enderror
@@ -84,7 +97,12 @@
     <div class="fila-material">
       <input type="hidden" name="materiales[__I__][id]" value="">
       <input type="text" name="materiales[__I__][nombre]" maxlength="100" placeholder="Material (ej. Cerámica)" aria-label="Nombre del material" required>
-      <input type="number" name="materiales[__I__][precio_m2]" min="0" step="any" placeholder="Valor por m²" aria-label="Valor por m² del material" required>
+      <select name="materiales[__I__][unidad]" aria-label="Unidad de medida del material">
+        @foreach ($unidades as $clave => $texto)
+          <option value="{{ $clave }}">{{ $texto }}</option>
+        @endforeach
+      </select>
+      <input type="number" name="materiales[__I__][precio]" min="0" step="any" placeholder="Valor por unidad" aria-label="Valor del material por unidad" required>
       <button type="button" class="btn btn-peligro quitar-material">Quitar</button>
     </div>
   </template>

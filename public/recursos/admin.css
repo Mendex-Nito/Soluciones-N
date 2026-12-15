@@ -96,6 +96,25 @@ input[type=file]{padding:8px}
 /* Materiales de un servicio */
 .materiales{border:1px solid var(--borde);border-radius:10px;padding:16px;margin:0 0 18px}
 .materiales legend{padding:0 8px;font-weight:700;color:var(--azul)}
-.fila-material{display:grid;grid-template-columns:1fr 190px auto;gap:10px;margin-bottom:10px;align-items:center}
+.fila-material{display:grid;grid-template-columns:1fr 190px 170px auto;gap:10px;margin-bottom:10px;align-items:center}
+.fila-material-cab{margin-bottom:6px;font-size:.85rem;font-weight:600;color:var(--texto-suave)}
 .fila-material .btn{white-space:nowrap}
-@media (max-width:640px){.fila-material{grid-template-columns:1fr}}
+@media (max-width:640px){.fila-material{grid-template-columns:1fr}.fila-material-cab{display:none}}
+
+/* Detalle de una cotizacion (lo usan el panel admin y la vista del cliente) */
+.insignia-grande{font-size:1rem;padding:5px 16px}
+.total-fila{font-weight:700;border-top:2px solid var(--azul)}
+.total-valor{color:var(--azul);font-size:1.2rem}
+.ficha-cliente{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:18px;margin-bottom:18px}
+.ficha-cliente span{display:block;color:var(--texto-suave);font-size:.85rem}
+.formulario-estado{margin-top:20px;max-width:420px}
+.desglose{display:block;color:var(--texto-suave);font-size:.78rem;font-weight:400}
+
+/* Buscadores del historial de cotizaciones: cada campo con su etiqueta */
+.adm-buscar{align-items:flex-end}
+.adm-buscar label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px;max-width:380px;font-size:.85rem;font-weight:600;color:var(--texto-suave)}
+.adm-buscar label input,.adm-buscar label select{flex:none;width:100%;max-width:none;height:50px;font-weight:400;color:var(--texto)}  /* misma altura para que las etiquetas queden alineadas */
+.adm-buscar .campo-estado{flex:0 1 210px;min-width:160px}
+.resultado-busqueda{margin:0 0 12px;color:var(--texto-suave)}
+.resultado-busqueda strong{color:var(--texto)}
+.adm-buscar .campo-buscar{flex:1 1 420px;max-width:620px}

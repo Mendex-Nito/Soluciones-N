@@ -19,12 +19,15 @@ return new class extends Migration
             $table->string('estado', 25)->default('activo');
         });
 
-        // Materiales que se pueden usar con cada servicio y su valor por m² PARA ese servicio
+        // Materiales que se pueden usar con cada servicio y su valor PARA ese servicio
         Schema::create('servicio_material', function (Blueprint $table) {
             $table->increments('id_servicio_material');
             $table->unsignedInteger('id_servicio');
             $table->string('nombre', 100);
-            $table->decimal('precio_m2', 14, 2)->default(0);
+            // Unidad en la que se cobra el material: 'm2' (metro cuadrado) o 'ml' (metro lineal)
+            $table->string('unidad', 2)->default('m2');
+            // Valor del material por UNA unidad (por m² o por ml, segun la columna "unidad")
+            $table->decimal('precio', 14, 2)->default(0);
 
             // Un servicio no puede tener dos veces el mismo material
             $table->unique(['id_servicio', 'nombre']);
