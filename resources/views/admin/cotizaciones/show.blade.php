@@ -66,7 +66,6 @@
   <div class="acciones-form">
     <button class="btn btn-primario" type="submit">Actualizar estado</button>
     <a class="btn btn-contorno-azul" href="{{ route('admin.cotizaciones.index') }}">← Volver al listado</a>
-    <a class="btn btn-contorno-azul" href="{{ route('admin.cotizaciones.pdf', $cotizacion) }}">Descargar PDF</a>
   </div>
 </form>
 @endsection

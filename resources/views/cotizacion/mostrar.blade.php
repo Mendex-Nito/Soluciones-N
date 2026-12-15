@@ -50,7 +50,6 @@
 
 <div class="acciones-form">
   <a class="btn btn-contorno-azul" href="{{ route('cotizacion.index') }}">← Volver a mis cotizaciones</a>
-  <a class="btn btn-primario" href="{{ route('cotizacion.pdf', $cotizacion) }}">Descargar PDF</a>
   @if ($cotizacion->estado === 'pendiente')
     <form class="en-linea" method="POST" action="{{ route('cotizacion.cancelar', $cotizacion) }}"
           onsubmit="return confirm('¿Cancelar esta cotización?');">

@@ -7,7 +7,6 @@ use App\Http\Resources\ServicioResource;
 use App\Mail\CotizacionRecibida;
 use App\Models\Cotizacion;
 use App\Models\Servicio;
-use App\Services\GeneradorPdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -156,17 +155,6 @@ class CotizacionController extends Controller
         $this->soloDueno($request, $cotizacion);
 
         return view('cotizacion.mostrar', ['cotizacion' => $cotizacion->load('detalles.servicio')]);
-    }
-
-    // GET /mis-cotizaciones/{cotizacion}/pdf (descarga el PDF de una cotizacion propia)
-    public function pdf(Request $request, Cotizacion $cotizacion)
-    {
-        $this->soloDueno($request, $cotizacion);
-
-        $cotizacion->load('usuario', 'detalles.servicio');
-        $contenido = GeneradorPdf::desdeVista('pdf.cotizacion', ['cotizacion' => $cotizacion]);
-
-        return GeneradorPdf::descarga($contenido, 'cotizacion-' . $cotizacion->id_cotizacion . '.pdf');
     }
 
     // POST /mis-cotizaciones/{cotizacion}/cancelar (solo si sigue pendiente)

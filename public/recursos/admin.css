@@ -118,11 +118,3 @@ input[type=file]{padding:8px}
 .resultado-busqueda{margin:0 0 12px;color:var(--texto-suave)}
 .resultado-busqueda strong{color:var(--texto)}
 .adm-buscar .campo-buscar{flex:1 1 420px;max-width:620px}
-
-/* Reportes: cajas de resumen y filtros por fecha */
-.adm-buscar .campo-fecha{flex:0 1 170px;min-width:150px}
-.resumen-cajas{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
-.caja-dato{flex:1 1 180px;max-width:300px;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 16px}
-.caja-dato span{display:block;font-size:.85rem;color:var(--texto-suave)}
-.caja-dato strong{display:block;font-size:1.35rem;color:var(--azul);margin-top:2px}
-.resumen-estados{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}

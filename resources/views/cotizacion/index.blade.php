@@ -28,10 +28,7 @@
           <td>{{ $cotizacion->detalles_count }}</td>
           <td>${{ number_format($cotizacion->total_estimado, 0, ',', '.') }}</td>
           <td><span class="insignia insignia-{{ $cotizacion->estado }}">{{ $cotizacion->estado_etiqueta }}</span></td>
-          <td class="der">
-            <a class="btn btn-contorno-azul" href="{{ route('cotizacion.mostrar', $cotizacion) }}">Ver</a>
-            <a class="btn btn-contorno-azul" href="{{ route('cotizacion.pdf', $cotizacion) }}" title="Descargar la cotización #{{ $cotizacion->id_cotizacion }} en PDF">PDF</a>
-          </td>
+          <td class="der"><a class="btn btn-contorno-azul" href="{{ route('cotizacion.mostrar', $cotizacion) }}">Ver</a></td>
         </tr>
       @empty
         <tr><td colspan="6" class="vacio">Aún no has pedido cotizaciones. Elige un servicio y solicita la primera.</td></tr>

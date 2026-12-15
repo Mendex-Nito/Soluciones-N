@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Cotizacion;
 use App\Models\Servicio;
-use App\Services\GeneradorPdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -17,8 +16,29 @@ class CotizacionController extends Controller
         $buscar = trim((string) $request->query('q'));   // texto a buscar (una sola caja)
         $estado = (string) $request->query('estado', '');
 
+        // Los comodines % y _ que escriba el usuario se buscan como texto normal.
+        $como = fn (string $texto) => '%' . addcslashes($texto, '\\%_') . '%';
+
         // Cotizaciones que cumplen los filtros (sin paginar ni cargar relaciones: sirve para el listado y para contar)
-        $filtradas = Cotizacion::filtrar($buscar, $estado);
+        $filtradas = Cotizacion::query()
+            ->when(array_key_exists($estado, Cotizacion::ESTADOS), fn ($q) => $q->where('estado', $estado))
+            // Una cotizacion coincide si el texto aparece en CUALQUIERA de estos datos:
+            ->when($buscar !== '', function ($q) use ($buscar, $como) {
+                $patron = $como($buscar);
+                $numero = ltrim($buscar, '#');   // permite escribir "12" o "#12" para buscar la cotizacion N.º 12
+
+                $q->where(function ($q) use ($patron, $numero) {
+                    $q->whereHas('usuario', fn ($u) => $u                                   // nombre o correo del cotizante
+                            ->where('nombre', 'like', $patron)
+                            ->orWhere('correo', 'like', $patron))
+                        ->orWhereHas('detalles.servicio', fn ($s) => $s->where('nombre', 'like', $patron))  // nombre de algun servicio cotizado
+                        ->orWhereHas('detalles', fn ($d) => $d->where('material', 'like', $patron));        // nombre de algun material cotizado
+
+                    if (ctype_digit($numero)) {
+                        $q->orWhere('id_cotizacion', (int) $numero);                        // numero de la cotizacion
+                    }
+                });
+            });
 
         $cotizaciones = (clone $filtradas)
             ->with('usuario', 'detalles.servicio')
@@ -39,15 +59,6 @@ class CotizacionController extends Controller
     public function show(Cotizacion $cotizacion)
     {
         return view('admin.cotizaciones.show', ['cotizacion' => $cotizacion->load('usuario', 'detalles.servicio')]);
-    }
-
-    // GET /admin/cotizaciones/{cotizacion}/pdf
-    public function pdf(Cotizacion $cotizacion)
-    {
-        $cotizacion->load('usuario', 'detalles.servicio');
-        $contenido = GeneradorPdf::desdeVista('pdf.cotizacion', ['cotizacion' => $cotizacion]);
-
-        return GeneradorPdf::descarga($contenido, 'cotizacion-' . $cotizacion->id_cotizacion . '.pdf');
     }
 
     public function estado(Request $request, Cotizacion $cotizacion): RedirectResponse

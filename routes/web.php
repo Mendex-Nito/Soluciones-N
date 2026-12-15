@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\CotizacionController as AdminCotizacionController;
-use App\Http\Controllers\Admin\ReporteController;
 use App\Http\Controllers\Admin\ServicioController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CotizacionController;
@@ -33,7 +32,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/cotizar', [CotizacionController::class, 'guardar'])->middleware('throttle:10,1')->name('cotizacion.guardar');
     Route::get('/mis-cotizaciones', [CotizacionController::class, 'index'])->name('cotizacion.index');
     Route::get('/mis-cotizaciones/{cotizacion}', [CotizacionController::class, 'mostrar'])->name('cotizacion.mostrar');
-    Route::get('/mis-cotizaciones/{cotizacion}/pdf', [CotizacionController::class, 'pdf'])->middleware('throttle:20,1')->name('cotizacion.pdf');
     Route::post('/mis-cotizaciones/{cotizacion}/cancelar', [CotizacionController::class, 'cancelar'])->name('cotizacion.cancelar');
 });
 
@@ -48,10 +46,5 @@ Route::middleware(['auth', 'rol:administrador'])->prefix('admin')->name('admin.'
     // Cotizaciones recibidas: ver y cambiar estado
     Route::get('cotizaciones', [AdminCotizacionController::class, 'index'])->name('cotizaciones.index');
     Route::get('cotizaciones/{cotizacion}', [AdminCotizacionController::class, 'show'])->name('cotizaciones.show');
-    Route::get('cotizaciones/{cotizacion}/pdf', [AdminCotizacionController::class, 'pdf'])->middleware('throttle:20,1')->name('cotizaciones.pdf');
     Route::patch('cotizaciones/{cotizacion}/estado', [AdminCotizacionController::class, 'estado'])->name('cotizaciones.estado');
-
-    // Reporte de cotizaciones (pantalla y PDF)
-    Route::get('reportes', [ReporteController::class, 'index'])->name('reportes.index');
-    Route::get('reportes/pdf', [ReporteController::class, 'pdf'])->middleware('throttle:10,1')->name('reportes.pdf');
 });
